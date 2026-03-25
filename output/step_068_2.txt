@@ -1,0 +1,15 @@
+// src/repository/todoRepository.ts
+import { Todo } from '../types/todo';
+
+const store: Map<string, Todo> = new Map();
+// ...other repository logic...
+
+function listTodos(filter: { done?: boolean } = {}): Todo[] {
+  let todos = Array.from(store.values());
+  if (filter.done !== undefined) {
+    todos = todos.filter(t => t.done === filter.done);
+  }
+  return todos;
+}
+
+export const todoRepository = { /* ...other methods, */ listTodos };

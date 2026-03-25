@@ -1,0 +1,48 @@
+// src/store/todoStore.ts
+
+import { Todo } from '../types/todo'
+import { v4 as uuidv4 } from 'uuid'
+
+export interface TodoStore {
+  getAll(): Todo[]
+  getById(id: string): Todo | undefined
+  add(todo: Omit<Todo, 'id'>): Todo
+  update(id: string, updates: Partial<Omit<Todo, 'id'>>): Todo | undefined
+  delete(id: string): boolean
+  clear(): void
+}
+
+export class InMemoryTodoStore implements TodoStore {
+  private todos: Map<string, Todo> = new Map()
+
+  getAll(): Todo[] {
+    return Array.from(this.todos.values())
+  }
+
+  getById(id: string): Todo | undefined {
+    return this.todos.get(id)
+  }
+
+  add(todo: Omit<Todo, 'id'>): Todo {
+    const id = uuidv4()
+    const newTodo: Todo = { ...todo, id }
+    this.todos.set(id, newTodo)
+    return newTodo
+  }
+
+  update(id: string, updates: Partial<Omit<Todo, 'id'>>): Todo | undefined {
+    const existing = this.todos.get(id)
+    if (!existing) return undefined
+    const updated: Todo = { ...existing, ...updates, id }
+    this.todos.set(id, updated)
+    return updated
+  }
+
+  delete(id: string): boolean {
+    return this.todos.delete(id)
+  }
+
+  clear(): void {
+    this.todos.clear()
+  }
+}

@@ -1,0 +1,23 @@
+import { Router, Request, Response, NextFunction } from 'express';
+import { todoService } from '../service/todoService';
+
+const router = Router();
+
+// ... other routes
+
+router.delete('/todos/:id', async (req: Request, res: Response, next: NextFunction) => {
+  const { id } = req.params;
+  try {
+    const deleted = await todoService.deleteTodo(id);
+    if (!deleted) {
+      // Not found, send 404 with JSON error
+      return res.status(404).json({ error: 'Todo not found' });
+    }
+    // Success, 204 No Content
+    res.status(204).send();
+  } catch (err) {
+    next(err); // Pass unhandled errors to error middleware
+  }
+});
+
+export default router;

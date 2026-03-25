@@ -1,0 +1,3 @@
+npm run build
+npm start
+# Then check http://localhost:3000/health

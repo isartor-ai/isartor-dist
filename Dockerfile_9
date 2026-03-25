@@ -1,0 +1,7 @@
+let server: http.Server;
+
+beforeAll(() => {
+  server = app.listen(4000);
+});
+// ...tests...
+// missing afterAll() to close the server!

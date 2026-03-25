@@ -1,0 +1,38 @@
+// __tests__/unit/todoService.delete.test.ts
+
+import { TodoService } from '../../src/services/todoService';
+import { TodoRepository } from '../../src/repositories/todoRepository';
+import { NotFoundError } from '../../src/errors/NotFoundError'; // Adjust if you use a different error
+
+const mockRepo = {
+  findById: jest.fn(),
+  delete: jest.fn(),
+};
+
+describe('TodoService.delete', () => {
+  let service: TodoService;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    service = new TodoService(mockRepo as unknown as TodoRepository);
+  });
+
+  it('successfully deletes an existing todo', async () => {
+    const id = 'my-todo-id';
+    mockRepo.findById.mockResolvedValueOnce({ id, title: 'Test', completed: false });
+    mockRepo.delete.mockResolvedValueOnce(undefined);
+
+    await expect(service.delete(id)).resolves.toBeUndefined();
+    expect(mockRepo.findById).toHaveBeenCalledWith(id);
+    expect(mockRepo.delete).toHaveBeenCalledWith(id);
+  });
+
+  it('throws NotFoundError when deleting a non-existent todo', async () => {
+    const fakeId = 'missing-id';
+    mockRepo.findById.mockResolvedValueOnce(null);
+
+    await expect(service.delete(fakeId)).rejects.toBeInstanceOf(NotFoundError);
+    expect(mockRepo.findById).toHaveBeenCalledWith(fakeId);
+    expect(mockRepo.delete).not.toHaveBeenCalled();
+  });
+});

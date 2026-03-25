@@ -1,0 +1,42 @@
+import { Router, Request, Response } from 'express';
+import { v4 as uuidv4 } from 'uuid';
+
+export interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
+// In-memory data store (for demonstration; use a database in production)
+const todos: Todo[] = [];
+
+const router = Router();
+
+/**
+ * GET /todos
+ * Returns a list of all todos.
+ */
+router.get('/', (req: Request, res: Response) => {
+  res.json(todos);
+});
+
+/**
+ * POST /todos
+ * Creates a new todo.
+ * Expects JSON body: { title: string, completed?: boolean }
+ */
+router.post('/', (req: Request, res: Response) => {
+  const { title, completed = false } = req.body;
+  if (!title || typeof title !== 'string') {
+    return res.status(400).json({ error: 'Title is required and must be a string.' });
+  }
+  const newTodo: Todo = {
+    id: uuidv4(),
+    title,
+    completed,
+  };
+  todos.push(newTodo);
+  res.status(201).json(newTodo);
+});
+
+export default router;

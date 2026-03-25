@@ -1,0 +1,16 @@
+import { Router, Request, Response } from 'express';
+import { todoService } from '../service/todoService';
+
+const router = Router();
+
+/**
+ * GET /todos/search?title=substring
+ * Returns all todos where the title includes the given substring (case-insensitive)
+ */
+router.get('/search', async (req: Request, res: Response) => {
+  const q: string = req.query.title as string || '';
+  const results = await todoService.searchByTitle(q);
+  res.json(results);
+});
+
+export default router;

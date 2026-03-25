@@ -1,0 +1,9 @@
+{
+  "page": 2,
+  "limit": 5,
+  "total": 23,
+  "data": [
+    { "id": "...", "title": "...", ... },
+    // up to 5 items
+  ]
+}

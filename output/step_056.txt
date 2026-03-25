@@ -1,0 +1,31 @@
+// src/routes/todos.ts
+import { Router, Request, Response, NextFunction } from 'express';
+import { todoService } from '../services/todoService';
+
+const router = Router();
+
+router.get('/', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    // Parse pagination parameters with defaults
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.max(Number(req.query.limit) || 10, 1);
+    const offset = (page - 1) * limit;
+
+    // Fetch all todos (you can optimize at the repo/service layer to fetch only paginated)
+    const allTodos = await todoService.getAllTodos(); // returns Todo[]
+    const total = allTodos.length;
+    const todos = allTodos.slice(offset, offset + limit);
+
+    res.json({
+      todos,
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit)
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

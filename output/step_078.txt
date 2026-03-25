@@ -1,0 +1,28 @@
+// src/routes/todos.ts
+import { Router, Request, Response, NextFunction } from 'express';
+import todoService from '../service/todoService';
+
+const router = Router();
+
+router.get('/', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    // completed can be 'true', 'false' or undefined
+    const { completed } = req.query;
+    let completedFilter: boolean | undefined = undefined;
+
+    if (completed !== undefined) {
+      if (completed === 'true') completedFilter = true;
+      else if (completed === 'false') completedFilter = false;
+      else {
+        return res.status(400).json({ error: 'Invalid value for completed query parameter. Must be true or false.' });
+      }
+    }
+
+    const todos = await todoService.listTodos({ completed: completedFilter });
+    res.json(todos);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

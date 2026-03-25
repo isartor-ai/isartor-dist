@@ -1,0 +1,10 @@
+// src/services/todoService.ts
+import { todoRepository } from '../repositories/todoRepository';
+
+export const todoService = {
+  // This can be optimized as needed
+  async getAllTodos() {
+    return await todoRepository.getAll();
+  }
+  // ...other methods
+};

@@ -1,0 +1,57 @@
+// src/repository/TodoRepository.ts
+
+import { Todo } from "../types/todo";
+import { v4 as uuidv4 } from "uuid";
+
+export interface TodoCreateInput {
+  title: string;
+  completed?: boolean;
+}
+
+export class TodoRepository {
+  private todos: Map<string, Todo> = new Map();
+
+  public async create(input: TodoCreateInput): Promise<Todo> {
+    const now = new Date().toISOString();
+    const todo: Todo = {
+      id: uuidv4(),
+      title: input.title,
+      completed: input.completed ?? false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.todos.set(todo.id, todo);
+    return todo;
+  }
+
+  public async findAll(): Promise<Todo[]> {
+    return Array.from(this.todos.values());
+  }
+
+  public async findById(id: string): Promise<Todo | undefined> {
+    return this.todos.get(id);
+  }
+
+  public async update(
+    id: string,
+    update: Partial<Omit<Todo, "id" | "createdAt" | "updatedAt">>
+  ): Promise<Todo | undefined> {
+    const todo = this.todos.get(id);
+    if (!todo) return undefined;
+    const updatedTodo: Todo = {
+      ...todo,
+      ...update,
+      updatedAt: new Date().toISOString(),
+    };
+    this.todos.set(id, updatedTodo);
+    return updatedTodo;
+  }
+
+  public async delete(id: string): Promise<boolean> {
+    return this.todos.delete(id);
+  }
+
+  public clear(): void {
+    this.todos.clear();
+  }
+}

@@ -1,0 +1,12 @@
+import { todoRepository } from '../repository/todoRepository';
+import { Todo } from '../types/todo';
+
+export const todoService = {
+  // ... other service methods
+
+  async searchByTitle(substring: string): Promise<Todo[]> {
+    const all = await todoRepository.getAll();
+    const lower = substring.toLowerCase();
+    return all.filter(todo => todo.title.toLowerCase().includes(lower));
+  }
+};

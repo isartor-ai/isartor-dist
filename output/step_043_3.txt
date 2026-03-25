@@ -1,0 +1,13 @@
+// src/server.ts
+
+import express from 'express';
+import todosRouter from './routes/todos';
+
+const app = express();
+app.use(express.json());
+
+app.use('/todos', todosRouter);
+
+// ... more middleware and error handling as needed
+
+export default app;

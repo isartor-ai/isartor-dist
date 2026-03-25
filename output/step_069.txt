@@ -1,0 +1,64 @@
+import { TodoRepository } from './repository'
+import { Todo, TodoCreateInput, TodoUpdateInput } from './types'
+
+/**
+ * Service class that encapsulates the business logic for managing todos.
+ *  
+ * Handles creation, retrieval, update, and deletion of todo items.
+ */
+export class TodoService {
+  private repo: TodoRepository
+
+  /**
+   * Creates a new instance of TodoService.
+   * @param repo - The repository instance used for data storage and retrieval.
+   */
+  constructor(repo: TodoRepository) {
+    this.repo = repo
+  }
+
+  /**
+   * Retrieves all todo items.
+   * @returns A promise that resolves to an array of all todos.
+   */
+  async listTodos(): Promise<Todo[]> {
+    return this.repo.getAll()
+  }
+
+  /**
+   * Retrieves a single todo item by its unique identifier.
+   * @param id - The UUID of the todo item.
+   * @returns A promise that resolves to the found todo, or undefined if not found.
+   */
+  async getTodoById(id: string): Promise<Todo | undefined> {
+    return this.repo.getById(id)
+  }
+
+  /**
+   * Creates a new todo item.
+   * @param input - The input object containing properties for the todo.
+   * @returns A promise that resolves to the created todo.
+   */
+  async createTodo(input: TodoCreateInput): Promise<Todo> {
+    return this.repo.create(input)
+  }
+
+  /**
+   * Updates an existing todo item.
+   * @param id - The UUID of the todo item to update.
+   * @param input - The changes to update (can be partial).
+   * @returns A promise that resolves to the updated todo, or undefined if not found.
+   */
+  async updateTodo(id: string, input: TodoUpdateInput): Promise<Todo | undefined> {
+    return this.repo.update(id, input)
+  }
+
+  /**
+   * Deletes a todo item by its unique identifier.
+   * @param id - The UUID of the todo item to delete.
+   * @returns A promise that resolves to true if deletion was successful, or false if the item was not found.
+   */
+  async deleteTodo(id: string): Promise<boolean> {
+    return this.repo.delete(id)
+  }
+}

@@ -1,0 +1,4 @@
+import { TodoService } from '../src/services/TodoService';
+
+const service = new TodoService(/* ...args */);
+await expect(service.create({ title: '' })).rejects.toThrow('Title cannot be empty');

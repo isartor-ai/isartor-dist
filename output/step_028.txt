@@ -1,0 +1,29 @@
+// src/services/TodoService.ts
+
+import { v4 as uuidv4 } from 'uuid';
+import { Todo } from '../types/todo';
+
+// ...other imports
+
+export class TodoService {
+  // ...constructor and other methods
+
+  async create(payload: { title: string; [key: string]: any }): Promise<Todo> {
+    // Input validation: reject empty title (null, undefined, or whitespace)
+    if (!payload.title || payload.title.trim().length === 0) {
+      throw new Error('Title cannot be empty');
+    }
+
+    // ...existing logic (example)
+    const todo: Todo = {
+      id: uuidv4(),
+      title: payload.title,
+      completed: false,
+      // ...other fields if any
+    };
+
+    // ...save to store/repository
+
+    return todo;
+  }
+}

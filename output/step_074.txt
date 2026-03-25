@@ -1,0 +1,47 @@
+// src/routes/todos.ts
+import { Router, Request, Response, NextFunction } from 'express';
+import { todoService } from '../services/todoService';
+import { CreateTodoInput, Todo } from '../types/todo';
+
+const router = Router();
+
+/**
+ * GET /todos
+ * Returns all todos.
+ */
+router.get(
+  '/',
+  async (req: Request, res: Response<Todo[]>, next: NextFunction) => {
+    try {
+      const todos = await todoService.getAll();
+      res.json(todos);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+/**
+ * POST /todos
+ * Creates a new todo.
+ */
+router.post(
+  '/',
+  async (req: Request, res: Response<Todo>, next: NextFunction) => {
+    try {
+      // Validate and extract input from request body
+      const { title, completed } = req.body;
+      if (typeof title !== 'string' || typeof completed !== 'boolean') {
+        return res.status(400).json({ error: 'Invalid request body' });
+      }
+
+      const input: CreateTodoInput = { title, completed };
+      const newTodo = await todoService.create(input);
+      res.status(201).json(newTodo);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+export default router;

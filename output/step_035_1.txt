@@ -1,0 +1,3 @@
+import { validateCreateTodo } from '../middleware/validateCreateTodo';
+
+router.post('/todos', validateCreateTodo, createTodoHandler);

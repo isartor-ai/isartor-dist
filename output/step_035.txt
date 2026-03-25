@@ -1,0 +1,28 @@
+// src/middleware/validateCreateTodo.ts
+import { Request, Response, NextFunction } from 'express';
+
+// Shape: { title: string; completed?: boolean }
+export function validateCreateTodo(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const { title, completed } = req.body;
+
+  if (typeof title !== 'string' || title.trim().length === 0) {
+    return res.status(400).json({
+      error: "Field 'title' is required and must be a non-empty string.",
+    });
+  }
+
+  if (
+    completed !== undefined &&
+    typeof completed !== 'boolean'
+  ) {
+    return res.status(400).json({
+      error: "Field 'completed', if provided, must be a boolean.",
+    });
+  }
+
+  next();
+}

@@ -1,0 +1,7 @@
+{
+  "todos": [/* up to {limit} todos for this page */],
+  "page": 2,
+  "limit": 10,
+  "total": 32,
+  "totalPages": 4
+}

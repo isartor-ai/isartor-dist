@@ -1,0 +1,11 @@
+import express from 'express';
+import todoRoutes from './routes/todoRoutes';
+
+const app = express();
+
+app.use(express.json());
+app.use('/todos', todoRoutes);
+
+// other middleware, error handling, etc.
+
+export default app;

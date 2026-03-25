@@ -1,0 +1,16 @@
+export interface TodoService {
+  deleteTodo(id: string): Promise<boolean>;
+}
+
+class MyTodoService implements TodoService {
+  // This assumes an in-memory Map for todos
+  private store: Map<string, any>;
+  constructor(store: Map<string, any>) { this.store = store; }
+  async deleteTodo(id: string): Promise<boolean> {
+    if (!this.store.has(id)) return false;
+    this.store.delete(id);
+    return true;
+  }
+}
+
+export const todoService = new MyTodoService(/* your store instance */);

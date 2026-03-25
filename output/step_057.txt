@@ -1,0 +1,26 @@
+import { Router, Request, Response } from 'express';
+import { TodoService } from '../services/todoService';
+
+const router = Router();
+const todoService = new TodoService();
+
+/**
+ * GET /todos
+ * Optional query param: completed=true|false
+ */
+router.get('/', async (req: Request, res: Response) => {
+  const { completed } = req.query;
+
+  let todos;
+  if (completed !== undefined) {
+    // Convert query param to boolean
+    const completedBool = completed === 'true';
+    todos = await todoService.getTodosByCompleted(completedBool);
+  } else {
+    todos = await todoService.getAllTodos();
+  }
+
+  res.json(todos);
+});
+
+export default router;

@@ -1,0 +1,14 @@
+// src/types/todo.ts
+export interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
+export interface PaginatedTodosResponse {
+  todos: Todo[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}

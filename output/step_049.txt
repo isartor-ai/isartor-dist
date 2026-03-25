@@ -1,0 +1,10 @@
+import request from 'supertest';
+import app from '../../src/app'; // Adjust the import if your app is exported elsewhere
+
+describe('GET /todos', () => {
+  it('should return an empty array when there are no todos', async () => {
+    const response = await request(app).get('/todos');
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual([]);
+  });
+});

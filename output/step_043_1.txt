@@ -1,0 +1,11 @@
+// src/todoStore.ts
+
+import { Todo } from './types';
+
+const todos: Map<string, Todo> = new Map();
+
+export const getAllTodos = (): Todo[] => Array.from(todos.values());
+
+export const addTodo = (todo: Todo): void => {
+  todos.set(todo.id, todo);
+};

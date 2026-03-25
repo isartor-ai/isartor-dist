@@ -1,0 +1,9 @@
+let server: http.Server;
+
+beforeAll((done) => {
+  server = app.listen(4000, done);
+});
+
+afterAll((done) => {
+  server.close(done);
+});

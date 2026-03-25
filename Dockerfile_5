@@ -1,0 +1,7 @@
+router.post('/todos', async (req, res) => {
+  try {
+    // ...
+  } catch (err) {
+    res.status(500).json({ error: err.message });  // Does not pass error to Express handler
+  }
+});

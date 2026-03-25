@@ -1,0 +1,7 @@
+let someGlobal = 0;
+
+function addTodo(todo: Todo) {
+  someGlobal++; // BAD: external side effect!
+  todoStore.set(todo.id, todo);
+  return todo;
+}

@@ -1,0 +1,9 @@
+// src/repositories/todoRepository.ts
+const todos = new Map<string, Todo>();
+
+export const todoRepository = {
+  delete(id: string): boolean {
+    return todos.delete(id); // returns true if item existed and was deleted
+  },
+  // other repo methods...
+};

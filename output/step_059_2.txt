@@ -1,0 +1,25 @@
+import { exportTodosAsJson } from './exportTodos';
+import { Todo } from './types';
+
+const todos: Todo[] = [
+  { id: '1', title: 'Buy milk', completed: false },
+  { id: '2', title: 'Write code', completed: true },
+];
+
+const json = exportTodosAsJson(todos);
+console.log(json);
+
+// Output:
+// [
+//   {
+//     "id": "1",
+//     "title": "Buy milk",
+//     "completed": false
+//   },
+//   {
+//     "id": "2",
+//     "title": "Write code",
+//     "completed": true
+//   }
+// ]
+

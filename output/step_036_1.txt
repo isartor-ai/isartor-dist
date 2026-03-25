@@ -1,0 +1,9 @@
+import express from 'express';
+import { requestLogger } from './middleware/requestLogger';
+
+const app = express();
+
+app.use(requestLogger);
+// ... your routes and other middleware
+
+export default app;

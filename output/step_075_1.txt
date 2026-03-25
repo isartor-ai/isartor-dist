@@ -1,0 +1,17 @@
+// src/services/todoService.ts
+import { todoRepository } from '../repositories/todoRepository';
+import { Todo } from '../types/todo';
+
+export const todoService = {
+  // ...other methods,
+  async updateTodo(id: string, updates: Partial<Pick<Todo, 'title' | 'completed'>>): Promise<Todo | null> {
+    const existing = await todoRepository.getById(id);
+    if (!existing) return null;
+    const updated: Todo = {
+      ...existing,
+      ...updates,
+    };
+    await todoRepository.update(id, updated);
+    return updated;
+  },
+}

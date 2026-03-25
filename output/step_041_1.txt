@@ -1,0 +1,49 @@
+// src/services/todoService.ts
+
+import { randomUUID } from 'crypto';
+import { Todo } from '../types/todo';
+
+export class TodoService {
+  private todos: Map<string, Todo> = new Map();
+
+  async createTodo(data: { title: string; description?: string }): Promise<Todo> {
+    const now = new Date();
+    const todo: Todo = {
+      id: randomUUID(),
+      title: data.title,
+      description: data.description,
+      completed: false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.todos.set(todo.id, todo);
+    return todo;
+  }
+
+  async getAllTodos(): Promise<Todo[]> {
+    return Array.from(this.todos.values());
+  }
+
+  async getTodoById(id: string): Promise<Todo | null> {
+    return this.todos.get(id) ?? null;
+  }
+
+  async updateTodo(
+    id: string,
+    data: Partial<Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>>
+  ): Promise<Todo | null> {
+    const todo = this.todos.get(id);
+    if (!todo) return null;
+    const updated: Todo = {
+      ...todo,
+      ...data,
+      updatedAt: new Date(),
+    };
+    this.todos.set(id, updated);
+    return updated;
+  }
+
+  async deleteTodo(id: string): Promise<boolean> {
+    return this.todos.delete(id);
+  }
+}

@@ -1,0 +1,3 @@
+COPY src/ ./src/
+COPY package.json ./
+COPY build/ ./build/

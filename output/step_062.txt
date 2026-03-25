@@ -1,0 +1,22 @@
+// src/routes/todoRoutes.ts
+import express, { Request, Response, NextFunction } from 'express';
+import { todoService } from '../services/todoService';
+
+const router = express.Router();
+
+// DELETE /api/todos/:id
+router.delete('/:id', async (req: Request, res: Response, next: NextFunction) => {
+  const { id } = req.params;
+  try {
+    const deleted = await todoService.deleteById(id);
+    if (!deleted) {
+      // If deleteById returns false/undefined/null for missing id
+      return res.status(404).json({ error: 'Todo not found' });
+    }
+    res.status(204).send();
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

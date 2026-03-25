@@ -1,0 +1,6 @@
+async create(data: { title: string; description?: string }): Promise<Todo> {
+  const id = uuidv4();
+  const todo: Todo = { id, ...data, completed: false };
+  await this.repository.save(todo);
+  return todo;
+}

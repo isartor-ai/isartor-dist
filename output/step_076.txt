@@ -1,0 +1,23 @@
+import request from 'supertest';
+import app from '../../src/app'; // Adjust this import if your app entry is elsewhere
+
+describe('GET /todos (empty list)', () => {
+  beforeEach(async () => {
+    // If your app has a function to reset or clear the todos store, call it here.
+    // Example: await resetTodosStore();
+    // If not, ensure your data store returns an empty list for this test.
+  });
+
+  it('should return 200 and an empty array', async () => {
+    const res = await request(app).get('/todos');
+    expect(res.status).toBe(200);
+    expect(Array.isArray(res.body)).toBe(true);
+    expect(res.body).toHaveLength(0);
+  });
+
+  // Optional: Validation of response content-type
+  it('should return application/json Content-Type', async () => {
+    const res = await request(app).get('/todos');
+    expect(res.headers['content-type']).toMatch(/application\/json/);
+  });
+});

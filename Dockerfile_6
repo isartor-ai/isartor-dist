@@ -1,0 +1,7 @@
+router.post('/todos', async (req, res, next) => {
+  try {
+    // ...
+  } catch (err) {
+    next(err); // Pass error to Express error middleware
+  }
+});

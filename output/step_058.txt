@@ -1,0 +1,16 @@
+import express from 'express';
+import todoService from '../services/todoService';
+
+const router = express.Router();
+
+router.get('/todos', async (req, res, next) => {
+  try {
+    const sort = req.query.sort === 'desc' ? 'desc' : 'asc';
+    const todos = await todoService.listTodos({ sort });
+    res.json(todos);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

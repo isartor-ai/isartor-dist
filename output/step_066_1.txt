@@ -1,0 +1,26 @@
+import request from 'supertest';
+import app from '../../src/server'; // Adjust the path according to your setup
+
+describe('POST /todos', () => {
+  it('should create a new todo and return it', async () => {
+    const newTodo = { title: 'Buy milk' };
+
+    const response = await request(app)
+      .post('/todos')
+      .send(newTodo)
+      .expect(201) // Expecting HTTP 201 Created
+
+    expect(response.body).toHaveProperty('id'); // Should contain generated UUID
+    expect(response.body.title).toBe(newTodo.title);
+    expect(response.body).toHaveProperty('completed', false); // Optional: default value
+  });
+
+  it('should return 400 if title is missing', async () => {
+    const response = await request(app)
+      .post('/todos')
+      .send({}) // Missing required `title`
+      .expect(400);
+
+    expect(response.body).toHaveProperty('error');
+  });
+});

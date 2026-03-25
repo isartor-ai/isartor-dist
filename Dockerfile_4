@@ -1,0 +1,3 @@
+function addTodo(todo: Todo) { // explicit type
+  // ...
+}

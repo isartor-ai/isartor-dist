@@ -1,0 +1,57 @@
+import { TodoService } from '../../src/service/TodoService';
+import { TodoRepository } from '../../src/repository/TodoRepository';
+import { Todo } from '../../src/types';
+
+describe('TodoService.toggle', () => {
+  let todoRepo: jest.Mocked<TodoRepository>;
+  let service: TodoService;
+  let sampleTodo: Todo;
+
+  beforeEach(() => {
+    // Create a mocked repository
+    todoRepo = {
+      findById: jest.fn(),
+      update: jest.fn(),
+      // ...other methods if needed
+    } as any;
+
+    service = new TodoService(todoRepo);
+
+    sampleTodo = {
+      id: 'abc-123',
+      title: 'Write tests',
+      completed: false,
+    };
+  });
+
+  it('should toggle todo from incomplete to complete', async () => {
+    todoRepo.findById.mockResolvedValueOnce({ ...sampleTodo });
+    todoRepo.update.mockResolvedValueOnce({ ...sampleTodo, completed: true });
+
+    const result = await service.toggle(sampleTodo.id);
+
+    expect(todoRepo.findById).toHaveBeenCalledWith(sampleTodo.id);
+    expect(todoRepo.update).toHaveBeenCalledWith({ ...sampleTodo, completed: true });
+    expect(result.completed).toBe(true);
+  });
+
+  it('should toggle todo from complete to incomplete', async () => {
+    const completedTodo = { ...sampleTodo, completed: true };
+    todoRepo.findById.mockResolvedValueOnce(completedTodo);
+    todoRepo.update.mockResolvedValueOnce({ ...completedTodo, completed: false });
+
+    const result = await service.toggle(completedTodo.id);
+
+    expect(todoRepo.findById).toHaveBeenCalledWith(completedTodo.id);
+    expect(todoRepo.update).toHaveBeenCalledWith({ ...completedTodo, completed: false });
+    expect(result.completed).toBe(false);
+  });
+
+  it('should throw if todo not found', async () => {
+    todoRepo.findById.mockResolvedValueOnce(undefined);
+
+    await expect(service.toggle('nonexistent-id')).rejects.toThrow('Todo not found');
+    expect(todoRepo.findById).toHaveBeenCalledWith('nonexistent-id');
+    expect(todoRepo.update).not.toHaveBeenCalled();
+  });
+});

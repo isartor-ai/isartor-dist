@@ -1,0 +1,1 @@
+curl -X DELETE http://localhost:3000/todos -H 'Content-Type: application/json' -d '{"ids": ["abc-uuid", "def-uuid"]}'

@@ -1,0 +1,4 @@
+export interface TodoCreateRequest {
+  title: string;
+  completed?: boolean;
+}

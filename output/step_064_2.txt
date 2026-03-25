@@ -1,0 +1,72 @@
+import { TodoService } from '../../service/todoService';
+import { TodoRepository } from '../../repository/todoRepository';
+import { Todo } from '../../types/todo';
+
+// Mock UUID
+jest.mock('uuid', () => ({
+  v4: () => 'test-uuid'
+}));
+
+describe('TodoService - create', () => {
+  let todoRepository: jest.Mocked<TodoRepository>;
+  let todoService: TodoService;
+
+  beforeEach(() => {
+    // Mock the repository with Jest
+    todoRepository = {
+      create: jest.fn()
+    } as unknown as jest.Mocked<TodoRepository>;
+
+    todoService = new TodoService(todoRepository);
+  });
+
+  it('should create a new todo with default fields', async () => {
+    const input = { title: 'Test Todo', description: 'Detail' };
+    const expectedTodo: Todo = {
+      id: 'test-uuid',
+      title: 'Test Todo',
+      description: 'Detail',
+      completed: false,
+      createdAt: expect.any(String)
+    };
+
+    todoRepository.create.mockResolvedValue(expectedTodo);
+
+    const result = await todoService.create(input);
+
+    expect(todoRepository.create).toHaveBeenCalledWith(expect.objectContaining({
+      id: 'test-uuid',
+      title: 'Test Todo',
+      description: 'Detail',
+      completed: false,
+      createdAt: expect.any(String)
+    }));
+    expect(result).toEqual(expectedTodo);
+  });
+
+  it('should throw if title is missing', async () => {
+    await expect(
+      // @ts-expect-error (testing missing field)
+      todoService.create({ description: 'No title' })
+    ).rejects.toThrow('Title is required');
+    expect(todoRepository.create).not.toHaveBeenCalled();
+  });
+
+  it('should trim title and description', async () => {
+    const input = { title: '   whitespace   ', description: '  padded   ' };
+    const expectedTodo: Todo = {
+      id: 'test-uuid',
+      title: 'whitespace',
+      description: 'padded',
+      completed: false,
+      createdAt: expect.any(String)
+    };
+
+    todoRepository.create.mockResolvedValue(expectedTodo);
+
+    const result = await todoService.create(input);
+
+    expect(result.title).toBe('whitespace');
+    expect(result.description).toBe('padded');
+  });
+});

@@ -1,0 +1,46 @@
+import express, { Request, Response } from 'express';
+// Import your service or controller here; adjust the path as needed
+import { todoService } from '../services/todoService';
+
+const router = express.Router();
+
+// Get all todos
+router.get('/', async (req: Request, res: Response) => {
+  const todos = await todoService.getAll();
+  res.json(todos);
+});
+
+// Get a single todo by ID
+router.get('/:id', async (req: Request, res: Response) => {
+  const todo = await todoService.getById(req.params.id);
+  if (!todo) {
+    return res.status(404).json({ message: 'Todo not found' });
+  }
+  res.json(todo);
+});
+
+// Create a new todo
+router.post('/', async (req: Request, res: Response) => {
+  const created = await todoService.create(req.body);
+  res.status(201).json(created);
+});
+
+// Update a todo
+router.put('/:id', async (req: Request, res: Response) => {
+  const updated = await todoService.update(req.params.id, req.body);
+  if (!updated) {
+    return res.status(404).json({ message: 'Todo not found' });
+  }
+  res.json(updated);
+});
+
+// Delete a todo
+router.delete('/:id', async (req: Request, res: Response) => {
+  const success = await todoService.delete(req.params.id);
+  if (!success) {
+    return res.status(404).json({ message: 'Todo not found' });
+  }
+  res.status(204).send();
+});
+
+export default router;

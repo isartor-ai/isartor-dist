@@ -1,0 +1,80 @@
+// __tests__/integration/todos.post.test.ts
+
+import request from 'supertest';
+import { Express } from 'express';
+import { v4 as uuidv4, validate as uuidValidate } from 'uuid';
+import app from '../../src/app';
+
+describe('POST /todos', () => {
+  let server: Express;
+
+  beforeAll(() => {
+    server = app;
+  });
+
+  it('should create a new todo and return it with 201', async () => {
+    const res = await request(server)
+      .post('/todos')
+      .send({ title: 'Buy milk', completed: false })
+      .expect('Content-Type', /json/)
+      .expect(201);
+
+    expect(res.body).toHaveProperty('id');
+    expect(uuidValidate(res.body.id)).toBe(true);
+    expect(res.body).toMatchObject({
+      title: 'Buy milk',
+      completed: false,
+    });
+  });
+
+  it('should default completed to false if not provided', async () => {
+    const res = await request(server)
+      .post('/todos')
+      .send({ title: 'Read a book' })
+      .expect(201);
+
+    expect(res.body.completed).toBe(false);
+  });
+
+  it('should trim and accept titles with extra spaces', async () => {
+    const res = await request(server)
+      .post('/todos')
+      .send({ title: '   Write tests   ' })
+      .expect(201);
+
+    expect(res.body.title).toBe('Write tests');
+  });
+
+  it('should reject an empty title', async () => {
+    const res = await request(server)
+      .post('/todos')
+      .send({ title: '' })
+      .expect('Content-Type', /json/)
+      .expect(400);
+
+    expect(res.body).toHaveProperty('error');
+    expect(res.body.error.toLowerCase()).toContain('title');
+  });
+
+  it('should reject missing title', async () => {
+    const res = await request(server)
+      .post('/todos')
+      .send({})
+      .expect('Content-Type', /json/)
+      .expect(400);
+
+    expect(res.body).toHaveProperty('error');
+    expect(res.body.error.toLowerCase()).toContain('title');
+  });
+
+  it('should reject non-boolean completed', async () => {
+    const res = await request(server)
+      .post('/todos')
+      .send({ title: 'Go running', completed: 'yes' })
+      .expect(400);
+
+    expect(res.body).toHaveProperty('error');
+    expect(res.body.error.toLowerCase()).toContain('completed');
+  });
+});
+

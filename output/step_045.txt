@@ -1,0 +1,63 @@
+import { TodoService } from '../../src/service/todo.service';
+import { TodoRepository } from '../../src/repository/todo.repository';
+import { Todo } from '../../src/types/todo';
+import { CreateTodoDto } from '../../src/types/todo';
+
+// Mock the repository layer
+const createMockRepository = () => {
+  return {
+    create: jest.fn(),
+    // ...other methods if needed
+  };
+};
+
+describe('TodoService.create', () => {
+  let service: TodoService;
+  let repo: ReturnType<typeof createMockRepository>;
+
+  beforeEach(() => {
+    repo = createMockRepository();
+    service = new TodoService(repo as unknown as TodoRepository);
+  });
+
+  it('should create a new todo successfully (happy path)', async () => {
+    const dto: CreateTodoDto = { title: 'Buy milk' };
+    // This is the expected saved todo (repository returns after insert)
+    const savedTodo: Todo = {
+      id: 'uuid-123',
+      title: 'Buy milk',
+      completed: false,
+    };
+
+    repo.create.mockResolvedValue(savedTodo);
+
+    const result = await service.create(dto);
+
+    expect(repo.create).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'Buy milk',
+      completed: false,
+    }));
+    expect(result).toEqual(savedTodo);
+  });
+
+  it('should throw a validation error if title is missing', async () => {
+    const dto: any = {}; // missing title
+
+    await expect(service.create(dto)).rejects.toThrow('Title is required');
+    expect(repo.create).not.toHaveBeenCalled();
+  });
+
+  it('should throw a validation error if title is empty', async () => {
+    const dto: CreateTodoDto = { title: '' };
+
+    await expect(service.create(dto)).rejects.toThrow('Title is required');
+    expect(repo.create).not.toHaveBeenCalled();
+  });
+
+  it('should throw validation error for too short title', async () => {
+    const dto: CreateTodoDto = { title: 'a' }; // assuming min length = 2
+
+    await expect(service.create(dto)).rejects.toThrow('Title must be at least 2 characters');
+    expect(repo.create).not.toHaveBeenCalled();
+  });
+});

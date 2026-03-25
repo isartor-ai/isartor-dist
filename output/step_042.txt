@@ -1,0 +1,10 @@
+// src/services/todoService.ts
+
+import { Todo } from '../types/todo';
+
+export async function createTodo(data: { title?: string; completed?: boolean }): Promise<Todo> {
+  if (!data.title || data.title.trim().length === 0) {
+    throw new Error('Title is required and cannot be blank.');
+  }
+  // ... rest of your creation logic ...
+}

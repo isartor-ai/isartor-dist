@@ -1,0 +1,78 @@
+// src/services/TodoService.ts
+
+import { v4 as uuidv4 } from 'uuid';
+
+// Define a Todo type
+export interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface TodoCreateInput {
+  title: string;
+}
+
+export interface TodoUpdateInput {
+  title?: string;
+  completed?: boolean;
+}
+
+export class TodoService {
+  private todos: Map<string, Todo> = new Map();
+
+  async create(input: TodoCreateInput): Promise<Todo> {
+    const now = new Date();
+    const todo: Todo = {
+      id: uuidv4(),
+      title: input.title.trim(),
+      completed: false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.todos.set(todo.id, todo);
+    return todo;
+  }
+
+  async findById(id: string): Promise<Todo | null> {
+    return this.todos.get(id) ?? null;
+  }
+
+  async findAll(): Promise<Todo[]> {
+    return Array.from(this.todos.values());
+  }
+
+  async update(id: string, input: TodoUpdateInput): Promise<Todo | null> {
+    const todo = this.todos.get(id);
+    if (!todo) return null;
+    let modified = false;
+    if (typeof input.title === 'string') {
+      todo.title = input.title.trim();
+      modified = true;
+    }
+    if (typeof input.completed === 'boolean') {
+      todo.completed = input.completed;
+      modified = true;
+    }
+    if (modified) {
+      todo.updatedAt = new Date();
+    }
+    this.todos.set(id, todo);
+    return todo;
+  }
+
+  async toggle(id: string): Promise<Todo | null> {
+    const todo = this.todos.get(id);
+    if (!todo) return null;
+    todo.completed = !todo.completed;
+    todo.updatedAt = new Date();
+    this.todos.set(id, todo);
+    return todo;
+  }
+
+  async delete(id: string): Promise<boolean> {
+    return this.todos.delete(id);
+  }
+}

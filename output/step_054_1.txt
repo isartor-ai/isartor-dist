@@ -1,0 +1,12 @@
+export async function getTodosPaginated(page: number, limit: number) {
+  const allTodos = await getAllTodos();
+  const start = (page - 1) * limit;
+  const end = start + limit;
+  const data = allTodos.slice(start, end);
+  return {
+    page,
+    limit,
+    total: allTodos.length,
+    data,
+  };
+}

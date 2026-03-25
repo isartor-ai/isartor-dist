@@ -1,0 +1,5 @@
+// src/types/CreateTodoDto.ts
+
+export interface CreateTodoDto {
+  title: string;
+}

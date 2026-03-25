@@ -1,0 +1,20 @@
+// __tests__/unit/toggleTodo.test.ts
+
+import { toggleTodo, Todo } from '../../src/services/todoService';
+
+describe('toggleTodo', () => {
+  it('sets completed true to false', () => {
+    const todo: Todo = { id: '1', title: 'T1', completed: true };
+    const updated = toggleTodo(todo);
+    expect(updated.completed).toBe(false);
+    // should not mutate input
+    expect(todo.completed).toBe(true);
+  });
+
+  it('sets completed false to true', () => {
+    const todo: Todo = { id: '2', title: 'T2', completed: false };
+    const updated = toggleTodo(todo);
+    expect(updated.completed).toBe(true);
+    expect(todo.completed).toBe(false);
+  });
+});

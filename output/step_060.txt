@@ -1,0 +1,12 @@
+// src/services/todoService.ts
+import { TodoRepository } from '../repositories/todoRepository';
+
+export class TodoService {
+  constructor(private repo: TodoRepository) {}
+
+  // ...other methods
+
+  async deleteMany(ids: string[]): Promise<number> {
+    return this.repo.deleteMany(ids);
+  }
+}

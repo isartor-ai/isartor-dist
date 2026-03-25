@@ -1,0 +1,12 @@
+import { Todo } from '../types/todo';
+
+// Assume in-memory Map for simplicity
+const db = new Map<string, Todo>();
+
+export const todoRepository = {
+  // ... other repository methods
+
+  async getAll(): Promise<Todo[]> {
+    return Array.from(db.values());
+  }
+};

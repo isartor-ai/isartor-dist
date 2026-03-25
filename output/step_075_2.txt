@@ -1,0 +1,14 @@
+// src/repositories/todoRepository.ts
+import { Todo } from '../types/todo';
+
+const todos = new Map<string, Todo>();
+
+export const todoRepository = {
+  // ...other methods,
+  async getById(id: string): Promise<Todo | undefined> {
+    return todos.get(id);
+  },
+  async update(id: string, todo: Todo): Promise<void> {
+    todos.set(id, todo);
+  },
+};

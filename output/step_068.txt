@@ -1,0 +1,24 @@
+// src/routes/todos.ts
+import express from 'express';
+import { todoService } from '../service/todoService';
+
+const router = express.Router();
+
+// GET /todos?done=true|false
+router.get('/', async (req, res, next) => {
+  try {
+    const doneParam = req.query.done;
+    let done: boolean | undefined = undefined;
+    if (doneParam !== undefined) {
+      if (doneParam === 'true') done = true;
+      else if (doneParam === 'false') done = false;
+      else return res.status(400).json({ error: 'Invalid done value' });
+    }
+    const todos = await todoService.listTodos({ done });
+    res.json(todos);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

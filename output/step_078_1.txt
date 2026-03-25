@@ -1,0 +1,20 @@
+// src/service/todoService.ts
+
+import todoRepository from '../repository/todoRepository';
+import { Todo } from '../types/todo';
+
+interface ListTodosParams {
+  completed?: boolean;
+}
+
+async function listTodos(params: ListTodosParams): Promise<Todo[]> {
+  const allTodos = await todoRepository.getAll();
+  if (typeof params.completed === 'boolean') {
+    return allTodos.filter(todo => todo.completed === params.completed);
+  }
+  return allTodos;
+}
+
+export default {
+  listTodos,
+};

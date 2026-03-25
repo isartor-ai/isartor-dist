@@ -1,0 +1,11 @@
+// src/services/todoService.ts
+
+export interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
+export function toggleTodo(todo: Todo): Todo {
+  return { ...todo, completed: !todo.completed };
+}

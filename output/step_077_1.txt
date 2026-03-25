@@ -1,0 +1,9 @@
+async create(data: { title: string; description?: string }): Promise<Todo> {
+  if (!data.title || data.title.trim() === "") {
+    throw new Error("Todo title must not be empty");
+  }
+  const id = uuidv4();
+  const todo: Todo = { id, ...data, completed: false };
+  await this.repository.save(todo);
+  return todo;
+}

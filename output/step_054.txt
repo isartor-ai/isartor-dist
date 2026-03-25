@@ -1,0 +1,28 @@
+import { Router, Request, Response, NextFunction } from 'express';
+import { todoService } from '../service/todoService'; // adjust the import to your service location
+
+const router = Router();
+
+router.get('/', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const page = Math.max(1, parseInt(req.query.page as string) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit as string) || 10);
+
+    const allTodos = await todoService.getAllTodos();
+    const start = (page - 1) * limit;
+    const end = start + limit;
+
+    const pagedTodos = allTodos.slice(start, end);
+
+    res.json({
+      page,
+      limit,
+      total: allTodos.length,
+      data: pagedTodos
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

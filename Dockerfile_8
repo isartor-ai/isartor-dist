@@ -1,0 +1,4 @@
+function addTodo(todo: Todo): Todo {
+  todoStore.set(todo.id, todo); // Only mutate the Map
+  return todo;
+}

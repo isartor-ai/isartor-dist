@@ -1,0 +1,41 @@
+import express, { Request, Response } from "express";
+import http from "http";
+
+// Create the Express app
+const app = express();
+const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
+
+// Health check route
+app.get("/healthz", (req: Request, res: Response) => {
+  res.status(200).json({ status: "ok" });
+});
+
+// Start the HTTP server
+const server = http.createServer(app);
+
+server.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
+});
+
+// Graceful shutdown
+const shutdown = () => {
+  console.log("Shutting down server...");
+  server.close((err) => {
+    if (err) {
+      console.error("Error during server close:", err);
+      process.exit(1);
+    }
+    process.exit(0);
+  });
+};
+
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);
+process.on("uncaughtException", (err) => {
+  console.error("Uncaught exception:", err);
+  shutdown();
+});
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled rejection:", reason);
+  shutdown();
+});

@@ -1,0 +1,52 @@
+import { TodoService } from '../../src/services/TodoService';
+import { TodoRepository } from '../../src/repositories/TodoRepository';
+import { Todo } from '../../src/types/todo';
+
+describe('TodoService.create', () => {
+  let service: TodoService;
+  let repository: jest.Mocked<TodoRepository>;
+
+  beforeEach(() => {
+    repository = {
+      create: jest.fn(),
+      // other repository methods if needed, mocked as jest.fn(),
+    } as any;
+    service = new TodoService(repository);
+  });
+
+  it('creates and returns a new todo (happy path)', async () => {
+    const newTodoInput = { title: 'Test Todo', completed: false };
+    const createdTodo: Todo = {
+      id: 'uuid-123',
+      title: newTodoInput.title,
+      completed: newTodoInput.completed,
+    };
+    repository.create.mockResolvedValue(createdTodo);
+
+    const result = await service.create(newTodoInput);
+
+    expect(repository.create).toHaveBeenCalledWith(expect.objectContaining(newTodoInput));
+    expect(result).toEqual(createdTodo);
+  });
+
+  it('throws an error if title is missing', async () => {
+    const newTodoInput = { completed: false } as any;
+
+    await expect(service.create(newTodoInput)).rejects.toThrow(/title/i);
+    expect(repository.create).not.toHaveBeenCalled();
+  });
+
+  it('throws an error if title is empty', async () => {
+    const newTodoInput = { title: '', completed: false };
+
+    await expect(service.create(newTodoInput)).rejects.toThrow(/title/i);
+    expect(repository.create).not.toHaveBeenCalled();
+  });
+
+  it('throws an error if completed is not a boolean', async () => {
+    const newTodoInput = { title: 'Test', completed: 'yes' as any };
+
+    await expect(service.create(newTodoInput)).rejects.toThrow(/completed/i);
+    expect(repository.create).not.toHaveBeenCalled();
+  });
+});

@@ -1,0 +1,38 @@
+// src/routes/todos.ts
+
+import { Router, Request, Response } from 'express';
+import { v4 as uuidv4 } from 'uuid';
+import { Todo } from '../types';
+import { getAllTodos, addTodo } from '../todoStore';
+
+const router = Router();
+
+/**
+ * GET /todos
+ * Returns all todos
+ */
+router.get('/', (_req: Request, res: Response) => {
+  res.json(getAllTodos());
+});
+
+/**
+ * POST /todos
+ * Creates a new todo
+ * Expects: { title: string }
+ */
+router.post('/', (req: Request, res: Response) => {
+  const { title } = req.body;
+  if (!title || typeof title !== 'string') {
+    return res.status(400).json({ error: 'Title is required and must be a string.' });
+  }
+
+  const newTodo: Todo = {
+    id: uuidv4(),
+    title,
+    completed: false,
+  };
+  addTodo(newTodo);
+  res.status(201).json(newTodo);
+});
+
+export default router;

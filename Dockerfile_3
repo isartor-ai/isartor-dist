@@ -1,0 +1,3 @@
+function addTodo(todo) { // implicit any on parameter
+  // ...
+}

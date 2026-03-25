@@ -1,0 +1,17 @@
+// src/repositories/todoRepository.ts
+
+export class TodoRepository {
+  private todos = new Map<string, Todo>();
+
+  // ...other methods
+
+  deleteMany(ids: string[]): number {
+    let count = 0;
+    for (const id of ids) {
+      if (this.todos.delete(id)) {
+        count++;
+      }
+    }
+    return count;
+  }
+}

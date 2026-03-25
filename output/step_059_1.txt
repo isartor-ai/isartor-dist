@@ -1,0 +1,10 @@
+import { Todo } from './types';
+
+/**
+ * Converts an array of todos to a JSON string array.
+ * @param todos Array of Todo objects
+ * @returns JSON string representing the array of todos
+ */
+export function exportTodosAsJson(todos: Todo[]): string {
+  return JSON.stringify(todos, null, 2); // pretty print with 2 spaces
+}

@@ -1,0 +1,57 @@
+import request from 'supertest';
+import app from '../../src/app'; // Adjust path if needed
+import { Todo } from '../../src/types/todo'; // Adjust if your types file is elsewhere
+
+describe('PATCH /todos/:id', () => {
+  let todo: Todo;
+
+  beforeEach(async () => {
+    // Create a todo for patching
+    const res = await request(app)
+      .post('/todos')
+      .send({ title: 'Initial title', completed: false });
+    todo = res.body;
+  });
+
+  it('should update a todo\'s title', async () => {
+    const res = await request(app)
+      .patch(`/todos/${todo.id}`)
+      .send({ title: 'Updated title' })
+      .expect(200);
+
+    expect(res.body.id).toBe(todo.id);
+    expect(res.body.title).toBe('Updated title');
+    expect(typeof res.body.completed).toBe('boolean');
+  });
+
+  it('should update a todo\'s completed status', async () => {
+    const res = await request(app)
+      .patch(`/todos/${todo.id}`)
+      .send({ completed: true })
+      .expect(200);
+
+    expect(res.body.completed).toBe(true);
+    expect(res.body.id).toBe(todo.id);
+  });
+
+  it('should return 404 for a non-existent todo', async () => {
+    // Some random UUID
+    const badId = '00000000-0000-4000-8000-000000000000';
+    const res = await request(app)
+      .patch(`/todos/${badId}`)
+      .send({ title: 'Does not exist' })
+      .expect(404);
+
+    expect(res.body).toHaveProperty('error');
+  });
+
+  it('should ignore unknown fields', async () => {
+    const res = await request(app)
+      .patch(`/todos/${todo.id}`)
+      .send({ foo: 'bar', completed: true })
+      .expect(200);
+
+    expect(res.body.completed).toBe(true);
+    expect(res.body).not.toHaveProperty('foo');
+  });
+});

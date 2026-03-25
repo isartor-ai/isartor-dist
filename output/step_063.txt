@@ -1,0 +1,29 @@
+// src/middleware/validateCreateTodo.ts
+import { Request, Response, NextFunction } from 'express';
+
+// Types can be imported if defined elsewhere
+interface CreateTodoBody {
+  title: unknown;
+  description?: unknown;
+}
+
+export function validateCreateTodo(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const { title, description } = req.body as CreateTodoBody;
+
+  if (typeof title !== 'string' || !title.trim()) {
+    return res.status(400).json({ error: "Field 'title' is required and must be a non-empty string." });
+  }
+
+  if (
+    description !== undefined &&
+    typeof description !== 'string'
+  ) {
+    return res.status(400).json({ error: "Field 'description', if provided, must be a string." });
+  }
+
+  next();
+}

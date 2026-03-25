@@ -1,0 +1,45 @@
+import { Request, Response, NextFunction } from 'express';
+import express from 'express';
+import { v4 as uuidv4 } from 'uuid';
+
+// Define Todo and data store
+interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+  description?: string;
+}
+
+const todos: Map<string, Todo> = new Map();
+
+// Example: populate one item
+const exampleId = uuidv4();
+todos.set(exampleId, { id: exampleId, title: "Sample", completed: false });
+
+// Express router
+const router = express.Router();
+
+// PATCH /todos/:id handler
+router.patch('/todos/:id', (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = req.params.id;
+    const todo = todos.get(id);
+    if (!todo) {
+      return res.status(404).json({ error: 'Todo not found' });
+    }
+    const { title, completed, description } = req.body;
+
+    // Only update provided fields
+    if (typeof title === 'string') todo.title = title;
+    if (typeof completed === 'boolean') todo.completed = completed;
+    if (typeof description === 'string') todo.description = description;
+
+    todos.set(id, todo);
+
+    res.json(todo);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

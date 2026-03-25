@@ -1,0 +1,23 @@
+// src/routes/todos.ts
+import { Router, Request, Response, NextFunction } from 'express';
+import { TodoService } from '../services/todoService';
+
+const router = Router();
+
+export default (todoService: TodoService) => {
+  // ...other routes
+
+  router.delete('/', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (!Array.isArray(req.body?.ids)) {
+        return res.status(400).json({ error: 'Missing ids array in request body.' });
+      }
+      const count = await todoService.deleteMany(req.body.ids);
+      res.json({ deleted: count });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  return router;
+};
