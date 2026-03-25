@@ -1,0 +1,19 @@
+type Todo = {
+  id: number;
+  title: string;
+  completed: boolean;
+  // Add other fields as needed
+};
+
+function exportTodosAsJson(todos: Todo[]): string {
+  return JSON.stringify(todos, null, 2); // Pretty-printed JSON
+}
+
+// Example usage:
+const todos: Todo[] = [
+  { id: 1, title: "Buy milk", completed: false },
+  { id: 2, title: "Walk dog", completed: true }
+];
+
+const json = exportTodosAsJson(todos);
+console.log(json);

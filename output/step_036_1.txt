@@ -1,0 +1,12 @@
+import express from 'express';
+import { requestLogger } from './requestLogger';
+
+const app = express();
+
+app.use(requestLogger);
+
+// ... your routes
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});

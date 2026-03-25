@@ -1,0 +1,27 @@
+// Define the Todo entity
+export interface Todo {
+  id: string;
+  title: string;
+  description?: string;
+  completed: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// Repository interface for CRUD operations
+export interface ITodoRepository {
+  // Create a new todo
+  create(todo: Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>): Promise<Todo>;
+
+  // Get a todo by its ID
+  getById(id: string): Promise<Todo | null>;
+
+  // Get all todos (optionally with filters)
+  getAll(filter?: Partial<Pick<Todo, 'completed'>>): Promise<Todo[]>;
+
+  // Update a todo by its ID
+  update(id: string, updates: Partial<Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>>): Promise<Todo | null>;
+
+  // Delete a todo by its ID
+  delete(id: string): Promise<boolean>;
+}

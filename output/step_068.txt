@@ -1,0 +1,6 @@
+// Example todo
+{
+  id: 1,
+  title: "Buy milk",
+  done: false
+}

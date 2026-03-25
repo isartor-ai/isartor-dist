@@ -1,0 +1,43 @@
+// services/InMemoryTodoService.ts
+import { Todo } from '../models/Todo';
+import { TodoService } from './TodoService';
+import { v4 as uuidv4 } from 'uuid';
+
+export class InMemoryTodoService implements TodoService {
+  private todos: Todo[] = [];
+
+  async create(todoData: Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>): Promise<Todo> {
+    const now = new Date();
+    const todo: Todo = {
+      id: uuidv4(),
+      createdAt: now,
+      updatedAt: now,
+      ...todoData,
+    };
+    this.todos.push(todo);
+    return todo;
+  }
+
+  async getAll(): Promise<Todo[]> {
+    return [...this.todos];
+  }
+
+  async getById(id: string): Promise<Todo | null> {
+    return this.todos.find(todo => todo.id === id) || null;
+  }
+
+  async update(id: string, updates: Partial<Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>>): Promise<Todo | null> {
+    const todo = await this.getById(id);
+    if (!todo) return null;
+    Object.assign(todo, updates);
+    todo.updatedAt = new Date();
+    return todo;
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const index = this.todos.findIndex(todo => todo.id === id);
+    if (index === -1) return false;
+    this.todos.splice(index, 1);
+    return true;
+  }
+}

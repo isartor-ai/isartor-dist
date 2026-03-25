@@ -1,0 +1,39 @@
+// todoService.test.js
+
+const TodoService = require('./todoService'); // Adjust path as needed
+
+describe('TodoService.delete', () => {
+  let todoService;
+  let mockRepo;
+
+  beforeEach(() => {
+    mockRepo = {
+      delete: jest.fn(),
+    };
+    todoService = new TodoService(mockRepo);
+  });
+
+  it('should delete a todo and return true when id exists', async () => {
+    mockRepo.delete.mockResolvedValue({ affected: 1 }); // Simulate successful deletion
+
+    const result = await todoService.delete('123');
+
+    expect(mockRepo.delete).toHaveBeenCalledWith('123');
+    expect(result).toBe(true);
+  });
+
+  it('should return false when trying to delete a non-existent id', async () => {
+    mockRepo.delete.mockResolvedValue({ affected: 0 }); // Simulate not found
+
+    const result = await todoService.delete('non-existent-id');
+
+    expect(mockRepo.delete).toHaveBeenCalledWith('non-existent-id');
+    expect(result).toBe(false);
+  });
+
+  it('should propagate errors from the repository', async () => {
+    mockRepo.delete.mockRejectedValue(new Error('DB error'));
+
+    await expect(todoService.delete('123')).rejects.toThrow('DB error');
+  });
+});

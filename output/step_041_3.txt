@@ -1,0 +1,28 @@
+// example.ts
+import { InMemoryTodoService } from './services/InMemoryTodoService';
+
+async function main() {
+  const todoService = new InMemoryTodoService();
+
+  // Create
+  const todo = await todoService.create({ title: 'Learn TypeScript', completed: false });
+  console.log('Created:', todo);
+
+  // Read all
+  const allTodos = await todoService.getAll();
+  console.log('All Todos:', allTodos);
+
+  // Update
+  const updated = await todoService.update(todo.id, { completed: true });
+  console.log('Updated:', updated);
+
+  // Get by ID
+  const fetched = await todoService.getById(todo.id);
+  console.log('Fetched by ID:', fetched);
+
+  // Delete
+  const deleted = await todoService.delete(todo.id);
+  console.log('Deleted:', deleted);
+}
+
+main();

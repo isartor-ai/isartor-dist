@@ -1,0 +1,16 @@
+// toggleTodo.test.js
+const toggleTodo = require('./toggleTodo');
+
+describe('toggleTodo', () => {
+  it('should set completed to true if it was false', () => {
+    const todo = { id: 1, text: 'Test', completed: false };
+    const result = toggleTodo(todo);
+    expect(result.completed).toBe(true);
+  });
+
+  it('should set completed to false if it was true', () => {
+    const todo = { id: 2, text: 'Test again', completed: true };
+    const result = toggleTodo(todo);
+    expect(result.completed).toBe(false);
+  });
+});

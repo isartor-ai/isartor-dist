@@ -1,0 +1,31 @@
+// todoService.test.js
+const TodoService = require('./todoService');
+
+describe('TodoService.toggle', () => {
+  let service;
+
+  beforeEach(() => {
+    service = new TodoService();
+  });
+
+  it('should toggle completed from false to true', () => {
+    const todo = service.toggle(1);
+    expect(todo.completed).toBe(true);
+    expect(service.todos[0].completed).toBe(true);
+  });
+
+  it('should toggle completed from true to false', () => {
+    const todo = service.toggle(2);
+    expect(todo.completed).toBe(false);
+    expect(service.todos[1].completed).toBe(false);
+  });
+
+  it('should throw an error if todo not found', () => {
+    expect(() => service.toggle(999)).toThrow('Todo not found');
+  });
+
+  it('should not affect other todos', () => {
+    service.toggle(1);
+    expect(service.todos[1].completed).toBe(true); // todo 2 remains unchanged
+  });
+});

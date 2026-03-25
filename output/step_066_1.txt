@@ -1,0 +1,28 @@
+import request from 'supertest';
+import app from '../src/app'; // Adjust the path to your app
+
+describe('POST /todos', () => {
+  it('should create a new todo', async () => {
+    const newTodo = { title: 'Write tests' };
+
+    const response = await request(app)
+      .post('/todos')
+      .send(newTodo)
+      .set('Accept', 'application/json');
+
+    expect(response.status).toBe(201); // or 200, depending on your implementation
+    expect(response.body).toHaveProperty('id');
+    expect(response.body.title).toBe(newTodo.title);
+    expect(response.body.completed).toBe(false); // or whatever your default is
+  });
+
+  it('should return 400 if title is missing', async () => {
+    const response = await request(app)
+      .post('/todos')
+      .send({})
+      .set('Accept', 'application/json');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toHaveProperty('error');
+  });
+});

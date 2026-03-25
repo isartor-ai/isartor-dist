@@ -1,0 +1,46 @@
+const TodoService = require('./todoService');
+
+describe('TodoService.create', () => {
+  let todoRepositoryMock;
+  let todoService;
+
+  beforeEach(() => {
+    todoRepositoryMock = {
+      save: jest.fn(),
+    };
+    todoService = new TodoService(todoRepositoryMock);
+  });
+
+  it('should create a todo with title and default completed=false', async () => {
+    const todoInput = { title: 'Test todo' };
+    const savedTodo = { id: 1, title: 'Test todo', completed: false };
+    todoRepositoryMock.save.mockResolvedValue(savedTodo);
+
+    const result = await todoService.create(todoInput);
+
+    expect(todoRepositoryMock.save).toHaveBeenCalledWith({
+      title: 'Test todo',
+      completed: false,
+    });
+    expect(result).toEqual(savedTodo);
+  });
+
+  it('should create a todo with completed=true if provided', async () => {
+    const todoInput = { title: 'Another todo', completed: true };
+    const savedTodo = { id: 2, title: 'Another todo', completed: true };
+    todoRepositoryMock.save.mockResolvedValue(savedTodo);
+
+    const result = await todoService.create(todoInput);
+
+    expect(todoRepositoryMock.save).toHaveBeenCalledWith({
+      title: 'Another todo',
+      completed: true,
+    });
+    expect(result).toEqual(savedTodo);
+  });
+
+  it('should throw an error if title is missing', async () => {
+    await expect(todoService.create({})).rejects.toThrow('Title is required');
+    expect(todoRepositoryMock.save).not.toHaveBeenCalled();
+  });
+});

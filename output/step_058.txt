@@ -1,0 +1,10 @@
+// GET /todos?sort=asc or /todos?sort=desc
+app.get('/todos', async (req, res) => {
+  const sortOrder = req.query.sort === 'desc' ? -1 : 1; // default to ascending
+  try {
+    const todos = await Todo.find().sort({ createdAt: sortOrder });
+    res.json(todos);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});

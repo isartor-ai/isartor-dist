@@ -1,0 +1,47 @@
+type Todo = {
+  id: string;
+  title: string;
+  completed: boolean;
+};
+
+class TodoRepository {
+  private todos: Map<string, Todo> = new Map();
+
+  add(todo: Omit<Todo, 'id'>): Todo {
+    const id = crypto.randomUUID();
+    const newTodo: Todo = { id, ...todo };
+    this.todos.set(id, newTodo);
+    return newTodo;
+  }
+
+  get(id: string): Todo | undefined {
+    return this.todos.get(id);
+  }
+
+  getAll(): Todo[] {
+    return Array.from(this.todos.values());
+  }
+
+  update(id: string, updates: Partial<Omit<Todo, 'id'>>): Todo | undefined {
+    const todo = this.todos.get(id);
+    if (!todo) return undefined;
+    const updatedTodo = { ...todo, ...updates };
+    this.todos.set(id, updatedTodo);
+    return updatedTodo;
+  }
+
+  delete(id: string): boolean {
+    return this.todos.delete(id);
+  }
+
+  clear(): void {
+    this.todos.clear();
+  }
+}
+
+// Example usage:
+const repo = new TodoRepository();
+const todo = repo.add({ title: "Buy milk", completed: false });
+console.log(repo.getAll());
+repo.update(todo.id, { completed: true });
+repo.delete(todo.id);

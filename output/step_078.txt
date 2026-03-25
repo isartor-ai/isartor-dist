@@ -1,0 +1,19 @@
+// Example todos array
+const todos = [
+  { id: 1, title: "Buy milk", completed: false },
+  { id: 2, title: "Read book", completed: true },
+  { id: 3, title: "Write code", completed: false }
+];
+
+// GET /todos?completed=true or /todos?completed=false
+app.get('/todos', (req, res) => {
+  let filteredTodos = todos;
+
+  if (req.query.completed !== undefined) {
+    // Convert query param to boolean
+    const completed = req.query.completed === 'true';
+    filteredTodos = todos.filter(todo => todo.completed === completed);
+  }
+
+  res.json(filteredTodos);
+});

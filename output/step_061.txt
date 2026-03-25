@@ -1,0 +1,35 @@
+Certainly! Here’s how you can add a GET /todos/search endpoint to filter todos by a substring in their title. I’ll provide an example in Node.js/Express, but let me know if you need another stack.
+
+Assuming you have an in-memory array of todos like:
+
+const todos = [
+  { id: 1, title: "Buy milk" },
+  { id: 2, title: "Read book" },
+  { id: 3, title: "Milk the cow" }
+];
+
+Add the following endpoint:
+
+app.get('/todos/search', (req, res) => {
+  const { title } = req.query;
+  if (!title) {
+    return res.status(400).json({ error: "Missing 'title' query parameter" });
+  }
+  const filtered = todos.filter(todo =>
+    todo.title.toLowerCase().includes(title.toLowerCase())
+  );
+  res.json(filtered);
+});
+
+Usage example:
+
+GET /todos/search?title=milk
+
+Response:
+
+[
+  { "id": 1, "title": "Buy milk" },
+  { "id": 3, "title": "Milk the cow" }
+]
+
+Let me know if you need this for a different backend or with persistent storage!

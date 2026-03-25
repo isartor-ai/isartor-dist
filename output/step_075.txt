@@ -1,0 +1,40 @@
+import express, { Request, Response } from 'express';
+
+interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
+// Example in-memory todos array
+let todos: Todo[] = [
+  { id: '1', title: 'Learn TypeScript', completed: false },
+  { id: '2', title: 'Build an API', completed: false },
+];
+
+const app = express();
+app.use(express.json());
+
+app.patch('/todos/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { title, completed } = req.body;
+
+  const todo = todos.find(t => t.id === id);
+  if (!todo) {
+    return res.status(404).json({ error: 'Todo not found' });
+  }
+
+  // Only update fields if they are provided
+  if (typeof title === 'string') {
+    todo.title = title;
+  }
+  if (typeof completed === 'boolean') {
+    todo.completed = completed;
+  }
+
+  res.json(todo);
+});
+
+// (Other routes and app.listen...)
+
+export default app;

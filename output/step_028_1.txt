@@ -1,0 +1,8 @@
+class TodoService {
+  async create(title: string, description?: string) {
+    if (!title || title.trim().length === 0) {
+      throw new Error('Title cannot be empty');
+    }
+    // ...existing logic to create the todo
+  }
+}

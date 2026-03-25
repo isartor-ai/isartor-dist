@@ -1,0 +1,26 @@
+// .eslintrc.js
+module.exports = {
+  parser: '@typescript-eslint/parser',
+  parserOptions: {
+    ecmaVersion: 2020,
+    sourceType: 'module',
+  },
+  plugins: ['@typescript-eslint'],
+  extends: [
+    'eslint:recommended',
+    'plugin:@typescript-eslint/recommended',
+    // Uncomment the next line if using React
+    // 'plugin:react/recommended',
+  ],
+  rules: {
+    // Customize rules here
+    // Example:
+    // '@typescript-eslint/no-unused-vars': ['warn'],
+  },
+  // Uncomment if using React
+  // settings: {
+  //   react: {
+  //     version: 'detect',
+  //   },
+  // },
+};

@@ -1,0 +1,20 @@
+const request = require('supertest');
+const app = require('../app'); // Adjust the path as needed
+
+describe('GET /todos (empty list)', () => {
+  beforeEach(async () => {
+    // Clear the todos collection or mock as needed
+    // For example, if using an in-memory array:
+    // require('../models/todo').clearAll();
+    // Or if using a database, truncate the table/collection
+  });
+
+  it('should return 200 and an empty array when there are no todos', async () => {
+    const res = await request(app)
+      .get('/todos')
+      .expect('Content-Type', /json/)
+      .expect(200);
+
+    expect(res.body).toEqual([]);
+  });
+});

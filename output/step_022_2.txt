@@ -1,0 +1,4 @@
+"scripts": {
+  "start": "ts-node src/server.ts",
+  "dev": "nodemon --watch src --exec ts-node src/server.ts"
+}

@@ -1,0 +1,10 @@
+app.post('/todos', (req, res) => {
+  const { title } = req.body;
+
+  // Validation: reject missing or blank titles
+  if (!title || title.trim() === '') {
+    return res.status(400).json({ error: 'Title is required and cannot be blank.' });
+  }
+
+  // Proceed to create the todo...
+});

@@ -1,0 +1,31 @@
+import express, { Request, Response } from 'express';
+
+const app = express();
+app.use(express.json());
+
+interface Todo {
+  id: number;
+  title: string;
+}
+
+let todos: Todo[] = [
+  { id: 1, title: "Buy milk" },
+  { id: 2, title: "Walk dog" }
+];
+
+app.delete('/todos/:id', (req: Request, res: Response) => {
+  const id = parseInt(req.params.id, 10);
+  const index = todos.findIndex(todo => todo.id === id);
+
+  if (index === -1) {
+    // Error handling for missing todo
+    return res.status(404).json({ error: 'Todo not found' });
+  }
+
+  todos.splice(index, 1);
+  res.status(204).send();
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});

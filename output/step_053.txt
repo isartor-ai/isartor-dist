@@ -1,0 +1,48 @@
+// todo.service.test.js
+const TodoService = require('./todo.service');
+
+describe('TodoService.create', () => {
+  let todoService;
+
+  beforeEach(() => {
+    todoService = new TodoService();
+    // Mock the persistence layer if needed, e.g.:
+    todoService.save = jest.fn(todo => Promise.resolve({ id: 1, ...todo }));
+  });
+
+  it('should create a todo successfully (happy path)', async () => {
+    const todoData = { title: 'Buy milk', description: '2 liters' };
+    const result = await todoService.create(todoData);
+
+    expect(result).toHaveProperty('id');
+    expect(result.title).toBe(todoData.title);
+    expect(result.description).toBe(todoData.description);
+    expect(todoService.save).toHaveBeenCalledWith(todoData);
+  });
+
+  it('should throw a validation error if title is missing', async () => {
+    const todoData = { description: 'No title here' };
+
+    await expect(todoService.create(todoData))
+      .rejects
+      .toThrow('Title is required');
+  });
+
+  it('should throw a validation error if title is empty', async () => {
+    const todoData = { title: '', description: 'Empty title' };
+
+    await expect(todoService.create(todoData))
+      .rejects
+      .toThrow('Title is required');
+  });
+
+  it('should throw a validation error if title is not a string', async () => {
+    const todoData = { title: 123, description: 'Invalid title type' };
+
+    await expect(todoService.create(todoData))
+      .rejects
+      .toThrow('Title must be a string');
+  });
+
+  // Add more validation tests as needed
+});

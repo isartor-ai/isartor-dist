@@ -1,0 +1,14 @@
+src/
+├── routes/
+│   └── .gitkeep
+├── middleware/
+│   └── .gitkeep
+├── models/
+│   └── .gitkeep
+__tests__/
+├── unit/
+│   └── .gitkeep
+├── integration/
+│   └── .gitkeep
+public/
+└── .gitkeep

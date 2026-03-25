@@ -1,0 +1,39 @@
+import express, { Request, Response } from 'express';
+
+const app = express();
+app.use(express.json());
+
+interface Todo {
+  id: number;
+  title: string;
+  completed: boolean;
+}
+
+let todos: Todo[] = [];
+let nextId = 1;
+
+// GET /todos - Retrieve all todos
+app.get('/todos', (req: Request, res: Response) => {
+  res.json(todos);
+});
+
+// POST /todos - Create a new todo
+app.post('/todos', (req: Request, res: Response) => {
+  const { title, completed = false } = req.body;
+
+  if (typeof title !== 'string' || title.trim() === '') {
+    return res.status(400).json({ error: 'Title is required and must be a non-empty string.' });
+  }
+
+  const newTodo: Todo = {
+    id: nextId++,
+    title: title.trim(),
+    completed: Boolean(completed),
+  };
+
+  todos.push(newTodo);
+  res.status(201).json(newTodo);
+});
+
+// (Optional) Start the server
+// app.listen(3000, () => console.log('Server running on port 3000'));

@@ -1,0 +1,7 @@
+parameters:
+  - in: query
+    name: sort
+    schema:
+      type: string
+      enum: [asc, desc]
+    description: Sort by createdAt ascending (asc) or descending (desc)

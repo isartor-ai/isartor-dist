@@ -1,0 +1,34 @@
+import { Request, Response } from 'express';
+import express from 'express';
+
+const app = express();
+
+// Example in-memory todos array
+interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+let todos: Todo[] = [
+  { id: '1', title: 'Learn TypeScript', completed: false },
+  { id: '2', title: 'Build an API', completed: false }
+];
+
+// DELETE /todos/:id route handler
+app.delete('/todos/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const index = todos.findIndex(todo => todo.id === id);
+
+  if (index === -1) {
+    // Todo not found
+    return res.status(404).json({ error: 'Todo not found' });
+  }
+
+  // Remove the todo
+  todos.splice(index, 1);
+
+  return res.status(204).send(); // No Content
+});
+
+// (Optional) Start the server
+// app.listen(3000, () => console.log('Server running on port 3000'));

@@ -1,0 +1,22 @@
+// DELETE /todos
+// Request body: { "ids": ["id1", "id2", ...] }
+
+const express = require('express');
+const router = express.Router();
+const Todo = require('../models/Todo'); // Your Mongoose model
+
+router.delete('/todos', async (req, res) => {
+  const { ids } = req.body;
+  if (!Array.isArray(ids) || ids.length === 0) {
+    return res.status(400).json({ error: 'ids must be a non-empty array' });
+  }
+
+  try {
+    const result = await Todo.deleteMany({ _id: { $in: ids } });
+    res.json({ deletedCount: result.deletedCount });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to delete todos', details: err.message });
+  }
+});
+
+module.exports = router;

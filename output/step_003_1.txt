@@ -1,0 +1,3 @@
+mkdir -p src/routes src/middleware src/models __tests__/unit __tests__/integration public
+touch src/routes/.gitkeep src/middleware/.gitkeep src/models/.gitkeep \
+      __tests__/unit/.gitkeep __tests__/integration/.gitkeep public/.gitkeep

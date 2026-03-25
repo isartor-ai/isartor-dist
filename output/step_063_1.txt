@@ -1,0 +1,11 @@
+import express from 'express';
+import { validateCreateTodo } from './middlewares/validateCreateTodo';
+
+const router = express.Router();
+
+router.post('/todos', validateCreateTodo, (req, res) => {
+  // Create todo logic here
+  res.status(201).json({ message: 'Todo created!' });
+});
+
+export default router;

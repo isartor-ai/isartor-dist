@@ -1,0 +1,38 @@
+import express, { Request, Response } from 'express';
+
+const app = express();
+
+// Example in-memory todos array
+const todos = [
+  { id: 1, task: 'Buy milk' },
+  { id: 2, task: 'Walk dog' },
+  { id: 3, task: 'Read book' },
+  // ... more todos
+];
+
+// GET /todos?page=1&limit=10
+app.get('/todos', (req: Request, res: Response) => {
+  // Parse query params with defaults
+  const page = parseInt(req.query.page as string) || 1;
+  const limit = parseInt(req.query.limit as string) || 10;
+
+  // Calculate start and end index
+  const startIndex = (page - 1) * limit;
+  const endIndex = startIndex + limit;
+
+  // Paginate todos
+  const paginatedTodos = todos.slice(startIndex, endIndex);
+
+  // Optionally, include pagination info
+  res.json({
+    page,
+    limit,
+    total: todos.length,
+    totalPages: Math.ceil(todos.length / limit),
+    data: paginatedTodos,
+  });
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});

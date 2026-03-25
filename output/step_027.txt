@@ -1,0 +1,59 @@
+type Todo = {
+  id: number;
+  title: string;
+  completed: boolean;
+  // Add more fields as needed
+};
+
+class TodoService {
+  private todos: Todo[] = [];
+  private nextId: number = 1;
+
+  create(title: string): Todo {
+    const todo: Todo = {
+      id: this.nextId++,
+      title,
+      completed: false,
+    };
+    this.todos.push(todo);
+    return todo;
+  }
+
+  findById(id: number): Todo | undefined {
+    return this.todos.find(todo => todo.id === id);
+  }
+
+  findAll(): Todo[] {
+    return [...this.todos];
+  }
+
+  update(id: number, updates: Partial<Omit<Todo, 'id'>>): Todo | undefined {
+    const todo = this.findById(id);
+    if (!todo) return undefined;
+    Object.assign(todo, updates);
+    return todo;
+  }
+
+  toggle(id: number): Todo | undefined {
+    const todo = this.findById(id);
+    if (!todo) return undefined;
+    todo.completed = !todo.completed;
+    return todo;
+  }
+
+  delete(id: number): boolean {
+    const index = this.todos.findIndex(todo => todo.id === id);
+    if (index === -1) return false;
+    this.todos.splice(index, 1);
+    return true;
+  }
+}
+
+// Example usage:
+const service = new TodoService();
+const todo1 = service.create('Buy milk');
+const todo2 = service.create('Walk the dog');
+service.toggle(todo1.id);
+service.update(todo2.id, { title: 'Walk the dog (evening)' });
+console.log(service.findAll());
+service.delete(todo1.id);

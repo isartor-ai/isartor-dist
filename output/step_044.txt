@@ -1,0 +1,41 @@
+import express, { Request, Response } from 'express';
+
+interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+  description?: string;
+}
+
+const app = express();
+app.use(express.json());
+
+let todos: Todo[] = [
+  { id: '1', title: 'Learn TypeScript', completed: false },
+  { id: '2', title: 'Build a REST API', completed: false },
+];
+
+// PATCH /todos/:id - partial update
+app.patch('/todos/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const todo = todos.find(t => t.id === id);
+
+  if (!todo) {
+    return res.status(404).json({ message: 'Todo not found' });
+  }
+
+  // Only update fields that are present in the request body
+  const allowedFields: (keyof Todo)[] = ['title', 'completed', 'description'];
+  for (const field of allowedFields) {
+    if (field in req.body) {
+      // @ts-ignore
+      todo[field] = req.body[field];
+    }
+  }
+
+  res.json(todo);
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});

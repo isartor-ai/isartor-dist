@@ -1,0 +1,6 @@
+type CreateTodoDto = {
+  title: string;
+  description?: string;
+  dueDate?: Date;
+  completed?: boolean;
+};

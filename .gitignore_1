@@ -1,0 +1,20 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Test coverage
+coverage/
+
+# macOS system files
+.DS_Store
+
+# Source maps
+*.js.map

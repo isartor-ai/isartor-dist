@@ -1,0 +1,13 @@
+// GET /todos?done=true or /todos?done=false
+app.get('/todos', (req, res) => {
+  const { done } = req.query;
+  let filteredTodos = todos;
+
+  if (done !== undefined) {
+    // Convert string to boolean
+    const doneBool = done === 'true';
+    filteredTodos = todos.filter(todo => todo.done === doneBool);
+  }
+
+  res.json(filteredTodos);
+});

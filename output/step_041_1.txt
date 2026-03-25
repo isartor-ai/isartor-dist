@@ -1,0 +1,10 @@
+// services/TodoService.ts
+import { Todo } from '../models/Todo';
+
+export interface TodoService {
+  create(todo: Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>): Promise<Todo>;
+  getAll(): Promise<Todo[]>;
+  getById(id: string): Promise<Todo | null>;
+  update(id: string, updates: Partial<Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>>): Promise<Todo | null>;
+  delete(id: string): Promise<boolean>;
+}

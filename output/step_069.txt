@@ -1,0 +1,88 @@
+/**
+ * Service for managing Todo items.
+ * Provides methods to create, retrieve, update, and delete todos.
+ */
+export class TodoService {
+  private todos: Todo[] = [];
+
+  /**
+   * Retrieves all todo items.
+   * @returns An array of all Todo objects.
+   */
+  public getAllTodos(): Todo[] {
+    return this.todos;
+  }
+
+  /**
+   * Retrieves a todo item by its unique identifier.
+   * @param id - The unique identifier of the todo.
+   * @returns The Todo object if found, otherwise undefined.
+   */
+  public getTodoById(id: number): Todo | undefined {
+    return this.todos.find(todo => todo.id === id);
+  }
+
+  /**
+   * Creates a new todo item and adds it to the list.
+   * @param title - The title of the new todo.
+   * @param completed - The completion status of the todo (default is false).
+   * @returns The newly created Todo object.
+   */
+  public createTodo(title: string, completed: boolean = false): Todo {
+    const newTodo: Todo = {
+      id: this.generateId(),
+      title,
+      completed,
+    };
+    this.todos.push(newTodo);
+    return newTodo;
+  }
+
+  /**
+   * Updates an existing todo item.
+   * @param id - The unique identifier of the todo to update.
+   * @param updatedFields - An object containing the fields to update.
+   * @returns The updated Todo object if found, otherwise undefined.
+   */
+  public updateTodo(id: number, updatedFields: Partial<Todo>): Todo | undefined {
+    const todo = this.getTodoById(id);
+    if (todo) {
+      Object.assign(todo, updatedFields);
+      return todo;
+    }
+    return undefined;
+  }
+
+  /**
+   * Deletes a todo item by its unique identifier.
+   * @param id - The unique identifier of the todo to delete.
+   * @returns True if the todo was deleted, false if not found.
+   */
+  public deleteTodo(id: number): boolean {
+    const index = this.todos.findIndex(todo => todo.id === id);
+    if (index !== -1) {
+      this.todos.splice(index, 1);
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Generates a unique identifier for a new todo item.
+   * @returns A unique number to be used as the todo's id.
+   */
+  private generateId(): number {
+    return this.todos.length > 0
+      ? Math.max(...this.todos.map(todo => todo.id)) + 1
+      : 1;
+  }
+}
+
+/**
+ * Represents a todo item.
+ */
+export interface Todo {
+  id: number;
+  title: string;
+  completed: boolean;
+}
