@@ -1,0 +1,4 @@
+it('should delete an existing todo by id', async () => {
+  const result = await service.delete(1);
+  expect(result).toBe(true);
+});

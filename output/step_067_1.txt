@@ -1,0 +1,11 @@
+{
+  "page": 1,
+  "limit": 10,
+  "total": 57,
+  "totalPages": 6,
+  "data": [
+    { "id": 1, "title": "Buy milk" },
+    { "id": 2, "title": "Walk dog" }
+    // ...
+  ]
+}

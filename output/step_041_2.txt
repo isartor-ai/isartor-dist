@@ -1,0 +1,14 @@
+const todoService = new TodoService();
+
+// Create
+const todo = todoService.createTodo({ title: 'Buy milk', completed: false });
+
+// Read
+const allTodos = todoService.getAllTodos();
+const singleTodo = todoService.getTodoById(todo.id);
+
+// Update
+const updated = todoService.updateTodo(todo.id, { completed: true });
+
+// Delete
+const deleted = todoService.deleteTodo(todo.id);

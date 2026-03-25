@@ -1,0 +1,14 @@
+class TodoService {
+  constructor(repository) {
+    this.repository = repository;
+  }
+
+  async create(todo) {
+    if (!todo || typeof todo.title !== 'string' || !todo.title.trim()) {
+      throw new Error('Title is required');
+    }
+    // ...other validation...
+    return this.repository.create(todo);
+  }
+}
+module.exports = TodoService;

@@ -1,0 +1,15 @@
+// src/routes/todos.ts
+import express from 'express';
+const router = express.Router();
+
+router.post('/todos', (req, res) => {
+  const { title } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: 'Title is required' });
+  }
+  // Simulate creation
+  const newTodo = { id: 1, title };
+  res.status(201).json(newTodo);
+});
+
+export default router;

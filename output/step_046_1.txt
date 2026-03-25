@@ -1,0 +1,35 @@
+const TodoService = require('./TodoService'); // Adjust import as needed
+
+describe('TodoService.toggle', () => {
+  let service;
+  let initialTodos;
+
+  beforeEach(() => {
+    initialTodos = [
+      { id: 1, title: 'Task 1', completed: false },
+      { id: 2, title: 'Task 2', completed: true }
+    ];
+    service = new TodoService([...initialTodos]);
+  });
+
+  it('should toggle completed from false to true', () => {
+    service.toggle(1);
+    expect(service.todos[0].completed).toBe(true);
+  });
+
+  it('should toggle completed from true to false', () => {
+    service.toggle(2);
+    expect(service.todos[1].completed).toBe(false);
+  });
+
+  it('should not change anything if id does not exist', () => {
+    const result = service.toggle(999);
+    expect(result).toBeUndefined();
+    expect(service.todos).toEqual(initialTodos);
+  });
+
+  it('should return the updated todo object', () => {
+    const updated = service.toggle(1);
+    expect(updated).toEqual({ id: 1, title: 'Task 1', completed: true });
+  });
+});

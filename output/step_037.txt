@@ -1,0 +1,27 @@
+import { Request, Response, NextFunction } from 'express';
+
+// Custom error interface (optional)
+interface ApiError extends Error {
+  status?: number;
+}
+
+// Error handling middleware
+function errorHandler(
+  err: ApiError,
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  // Set status code (default to 500)
+  const status = err.status || 500;
+
+  // Respond with JSON error
+  res.status(status).json({
+    error: {
+      message: err.message || 'Internal Server Error',
+      status,
+    },
+  });
+}
+
+export default errorHandler;

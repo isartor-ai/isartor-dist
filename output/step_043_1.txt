@@ -1,0 +1,33 @@
+// routes/todos.ts
+import { Router, Request, Response } from 'express';
+import { Todo } from '../types/todo';
+
+const router = Router();
+
+let todos: Todo[] = [];
+let nextId = 1;
+
+// GET /todos - Retrieve all todos
+router.get('/', (req: Request, res: Response) => {
+  res.json(todos);
+});
+
+// POST /todos - Create a new todo
+router.post('/', (req: Request, res: Response) => {
+  const { title, completed } = req.body;
+
+  if (typeof title !== 'string' || typeof completed !== 'boolean') {
+    return res.status(400).json({ error: 'Invalid todo data' });
+  }
+
+  const newTodo: Todo = {
+    id: nextId++,
+    title,
+    completed,
+  };
+
+  todos.push(newTodo);
+  res.status(201).json(newTodo);
+});
+
+export default router;

@@ -1,0 +1,25 @@
+import { Request, Response, NextFunction } from 'express';
+
+// Define the expected shape of the todo
+interface TodoRequestBody {
+  title: string;
+  completed?: boolean;
+}
+
+export function validateTodo(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const { title, completed } = req.body as TodoRequestBody;
+
+  if (typeof title !== 'string' || title.trim().length === 0) {
+    return res.status(400).json({ error: 'Title is required and must be a non-empty string.' });
+  }
+
+  if (completed !== undefined && typeof completed !== 'boolean') {
+    return res.status(400).json({ error: 'Completed must be a boolean if provided.' });
+  }
+
+  next();
+}

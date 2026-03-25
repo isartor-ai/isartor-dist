@@ -1,0 +1,30 @@
+// todoService.test.js
+const TodoService = require('./todoService'); // Adjust the path as needed
+
+describe('TodoService.delete', () => {
+  let service;
+
+  beforeEach(() => {
+    service = new TodoService();
+    // Seed with some todos
+    service.todos = [
+      { id: 1, title: 'Test 1' },
+      { id: 2, title: 'Test 2' }
+    ];
+  });
+
+  it('should delete an existing todo by id', () => {
+    const result = service.delete(1);
+    expect(result).toBe(true); // or whatever your method returns on success
+    expect(service.todos).toHaveLength(1);
+    expect(service.todos.find(t => t.id === 1)).toBeUndefined();
+  });
+
+  it('should return false or throw if todo does not exist', () => {
+    // If your method returns false/null:
+    expect(service.delete(999)).toBe(false);
+
+    // If your method throws:
+    // expect(() => service.delete(999)).toThrow('Todo not found');
+  });
+});

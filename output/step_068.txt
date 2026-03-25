@@ -1,0 +1,20 @@
+// Example todos array
+const todos = [
+  { id: 1, text: 'Buy milk', done: false },
+  { id: 2, text: 'Read book', done: true },
+  // ...
+];
+
+app.get('/todos', (req, res) => {
+  const { done } = req.query;
+
+  let filteredTodos = todos;
+
+  if (done !== undefined) {
+    // Convert query string to boolean
+    const isDone = done === 'true';
+    filteredTodos = todos.filter(todo => todo.done === isDone);
+  }
+
+  res.json(filteredTodos);
+});

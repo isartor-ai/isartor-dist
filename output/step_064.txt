@@ -1,0 +1,19 @@
+// todoService.js
+class TodoService {
+  constructor(todoRepository) {
+    this.todoRepository = todoRepository;
+  }
+
+  async create(todoData) {
+    if (!todoData || !todoData.title) {
+      throw new Error('Title is required');
+    }
+    const newTodo = {
+      title: todoData.title,
+      completed: false,
+      ...todoData,
+    };
+    return this.todoRepository.save(newTodo);
+  }
+}
+module.exports = TodoService;

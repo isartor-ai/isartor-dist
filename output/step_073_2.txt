@@ -1,0 +1,36 @@
+module.exports = {
+  parser: '@typescript-eslint/parser',
+  parserOptions: {
+    ecmaVersion: 2020,
+    sourceType: 'module',
+    ecmaFeatures: {
+      jsx: true, // if using React
+    },
+    project: './tsconfig.json',
+  },
+  plugins: ['@typescript-eslint'],
+  extends: [
+    'eslint:recommended',
+    'plugin:@typescript-eslint/recommended',
+    // Uncomment the next two lines if using React
+    // 'plugin:react/recommended',
+    // 'plugin:react-hooks/recommended',
+    'prettier', // if you use Prettier
+  ],
+  rules: {
+    // Customize rules as needed
+    '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+    '@typescript-eslint/explicit-function-return-type': 'off',
+    // Add more rules here
+  },
+  settings: {
+    react: {
+      version: 'detect', // if using React
+    },
+  },
+  env: {
+    browser: true,
+    node: true,
+    es6: true,
+  },
+};

@@ -1,0 +1,5 @@
+class TodoService {
+  create(title: string, description?: string) {
+    // ...original logic to create a todo
+  }
+}

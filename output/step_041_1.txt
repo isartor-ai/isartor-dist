@@ -1,0 +1,51 @@
+// todo.service.ts
+import { Todo } from './todo.model';
+import { v4 as uuidv4 } from 'uuid';
+
+export class TodoService {
+  private todos: Todo[] = [];
+
+  // Create a new todo
+  createTodo(data: Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>): Todo {
+    const now = new Date();
+    const todo: Todo = {
+      id: uuidv4(),
+      title: data.title,
+      description: data.description,
+      completed: data.completed ?? false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.todos.push(todo);
+    return todo;
+  }
+
+  // Get all todos
+  getAllTodos(): Todo[] {
+    return [...this.todos];
+  }
+
+  // Get a single todo by ID
+  getTodoById(id: string): Todo | undefined {
+    return this.todos.find(todo => todo.id === id);
+  }
+
+  // Update a todo by ID
+  updateTodo(id: string, updates: Partial<Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>>): Todo | undefined {
+    const todo = this.todos.find(todo => todo.id === id);
+    if (!todo) return undefined;
+    if (updates.title !== undefined) todo.title = updates.title;
+    if (updates.description !== undefined) todo.description = updates.description;
+    if (updates.completed !== undefined) todo.completed = updates.completed;
+    todo.updatedAt = new Date();
+    return todo;
+  }
+
+  // Delete a todo by ID
+  deleteTodo(id: string): boolean {
+    const index = this.todos.findIndex(todo => todo.id === id);
+    if (index === -1) return false;
+    this.todos.splice(index, 1);
+    return true;
+  }
+}

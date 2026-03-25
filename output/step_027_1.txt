@@ -1,0 +1,6 @@
+const service = new TodoService();
+const todo1 = service.create("Buy milk");
+service.toggle(todo1.id);
+service.update(todo1.id, { title: "Buy almond milk" });
+console.log(service.findAll());
+service.delete(todo1.id);

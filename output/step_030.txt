@@ -1,0 +1,41 @@
+import express, { Request, Response } from 'express';
+
+type Todo = {
+  id: string;
+  title: string;
+  completed: boolean;
+};
+
+const todos: Todo[] = [
+  // Example: { id: '1', title: 'Sample Todo', completed: false }
+];
+
+const router = express.Router();
+
+router.patch('/todos/:id', (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { title, completed } = req.body;
+
+  const todo = todos.find(t => t.id === id);
+  if (!todo) {
+    return res.status(404).json({ error: 'Todo not found' });
+  }
+
+  if (title !== undefined) {
+    if (typeof title !== 'string') {
+      return res.status(400).json({ error: 'Title must be a string' });
+    }
+    todo.title = title;
+  }
+
+  if (completed !== undefined) {
+    if (typeof completed !== 'boolean') {
+      return res.status(400).json({ error: 'Completed must be a boolean' });
+    }
+    todo.completed = completed;
+  }
+
+  res.json(todo);
+});
+
+export default router;

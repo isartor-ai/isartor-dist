@@ -1,0 +1,8 @@
+import express from 'express';
+import { deleteTodo } from './handlers/deleteTodo';
+
+const router = express.Router();
+
+router.delete('/todos/:id', deleteTodo);
+
+export default router;

@@ -1,0 +1,5 @@
+// toggleTodo.js
+function toggleTodo(todo) {
+  return { ...todo, completed: !todo.completed };
+}
+module.exports = toggleTodo;

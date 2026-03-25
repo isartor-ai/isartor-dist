@@ -1,0 +1,5 @@
+def create_todo(data):
+    title = data.get('title', '').strip()
+    if not title:
+        raise ValueError("Title is required and cannot be blank")
+    # Proceed to create todo

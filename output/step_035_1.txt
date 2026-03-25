@@ -1,0 +1,8 @@
+import express from 'express';
+import { validateTodo } from './middlewares/validateTodo';
+
+const router = express.Router();
+
+router.post('/todos', validateTodo, (req, res) => {
+  // Your handler logic here
+});

@@ -1,0 +1,13 @@
+// Example with Express and Sequelize
+app.get('/todos', async (req, res) => {
+  const { sort = 'createdAt', order = 'ASC' } = req.query;
+
+  try {
+    const todos = await Todo.findAll({
+      order: [[sort, order.toUpperCase() === 'DESC' ? 'DESC' : 'ASC']]
+    });
+    res.json(todos);
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});

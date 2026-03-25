@@ -1,0 +1,25 @@
+import { Request, Response } from 'express';
+
+// Example in-memory todos array
+interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+const todos: Todo[] = [
+  { id: '1', title: 'Learn TypeScript', completed: false },
+  { id: '2', title: 'Build an API', completed: false },
+];
+
+// DELETE /todos/:id handler
+export const deleteTodo = (req: Request, res: Response) => {
+  const { id } = req.params;
+  const index = todos.findIndex(todo => todo.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ error: 'Todo not found' });
+  }
+
+  todos.splice(index, 1);
+  return res.status(204).send();
+};

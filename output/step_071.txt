@@ -1,0 +1,50 @@
+class TodoService {
+  /**
+   * Retrieves all todos.
+   * @returns {Promise<Todo[]>} A promise that resolves to an array of todos.
+   */
+  async getTodos() {
+    // implementation
+  }
+
+  /**
+   * Retrieves a todo by its ID.
+   * @param {string} id - The ID of the todo to retrieve.
+   * @returns {Promise<Todo|null>} A promise that resolves to the todo, or null if not found.
+   */
+  async getTodoById(id) {
+    // implementation
+  }
+
+  /**
+   * Creates a new todo.
+   * @param {Object} todoData - The data for the new todo.
+   * @param {string} todoData.title - The title of the todo.
+   * @param {boolean} [todoData.completed=false] - Whether the todo is completed.
+   * @returns {Promise<Todo>} A promise that resolves to the created todo.
+   */
+  async createTodo(todoData) {
+    // implementation
+  }
+
+  /**
+   * Updates an existing todo.
+   * @param {string} id - The ID of the todo to update.
+   * @param {Object} updates - The updates to apply.
+   * @param {string} [updates.title] - The new title of the todo.
+   * @param {boolean} [updates.completed] - The new completion status.
+   * @returns {Promise<Todo|null>} A promise that resolves to the updated todo, or null if not found.
+   */
+  async updateTodo(id, updates) {
+    // implementation
+  }
+
+  /**
+   * Deletes a todo by its ID.
+   * @param {string} id - The ID of the todo to delete.
+   * @returns {Promise<boolean>} A promise that resolves to true if the todo was deleted, or false if not found.
+   */
+  async deleteTodo(id) {
+    // implementation
+  }
+}

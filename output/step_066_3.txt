@@ -1,0 +1,25 @@
+import request from 'supertest';
+import app from '../app';
+
+describe('POST /todos', () => {
+  it('should create a new todo and return 201', async () => {
+    const response = await request(app)
+      .post('/todos')
+      .send({ title: 'Buy milk' })
+      .expect('Content-Type', /json/)
+      .expect(201);
+
+    expect(response.body).toHaveProperty('id');
+    expect(response.body.title).toBe('Buy milk');
+  });
+
+  it('should return 400 if title is missing', async () => {
+    const response = await request(app)
+      .post('/todos')
+      .send({})
+      .expect('Content-Type', /json/)
+      .expect(400);
+
+    expect(response.body).toHaveProperty('error', 'Title is required');
+  });
+});

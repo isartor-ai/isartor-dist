@@ -1,0 +1,8 @@
+class TodoService {
+  create(title: string, description?: string) {
+    if (!title || title.trim() === '') {
+      throw new Error('Title cannot be empty');
+    }
+    // ...original logic to create a todo
+  }
+}

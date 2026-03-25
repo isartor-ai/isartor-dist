@@ -1,0 +1,50 @@
+const TodoService = require('./TodoService');
+
+describe('TodoService.create', () => {
+  let repository;
+  let service;
+
+  beforeEach(() => {
+    repository = {
+      create: jest.fn(),
+    };
+    service = new TodoService(repository);
+  });
+
+  it('should create a todo (happy path)', async () => {
+    const todoInput = { title: 'Buy milk', description: '2 liters' };
+    const createdTodo = { id: 1, ...todoInput };
+    repository.create.mockResolvedValue(createdTodo);
+
+    const result = await service.create(todoInput);
+
+    expect(repository.create).toHaveBeenCalledWith(todoInput);
+    expect(result).toEqual(createdTodo);
+  });
+
+  it('should throw if title is missing', async () => {
+    const todoInput = { description: 'No title' };
+
+    await expect(service.create(todoInput)).rejects.toThrow('Title is required');
+    expect(repository.create).not.toHaveBeenCalled();
+  });
+
+  it('should throw if title is empty string', async () => {
+    const todoInput = { title: '   ', description: 'Whitespace title' };
+
+    await expect(service.create(todoInput)).rejects.toThrow('Title is required');
+    expect(repository.create).not.toHaveBeenCalled();
+  });
+
+  it('should throw if title is not a string', async () => {
+    const todoInput = { title: 123, description: 'Invalid title type' };
+
+    await expect(service.create(todoInput)).rejects.toThrow('Title is required');
+    expect(repository.create).not.toHaveBeenCalled();
+  });
+
+  it('should throw if input is undefined', async () => {
+    await expect(service.create(undefined)).rejects.toThrow('Title is required');
+    expect(repository.create).not.toHaveBeenCalled();
+  });
+});

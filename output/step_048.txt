@@ -1,0 +1,40 @@
+const request = require('supertest');
+const app = require('../app'); // Adjust path to your Express app
+
+describe('POST /todos', () => {
+  it('should create a new todo with valid data', async () => {
+    const newTodo = { title: 'Buy milk' };
+
+    const res = await request(app)
+      .post('/todos')
+      .send(newTodo)
+      .set('Accept', 'application/json');
+
+    expect(res.statusCode).toBe(201);
+    expect(res.body).toHaveProperty('id');
+    expect(res.body.title).toBe(newTodo.title);
+    // Add more assertions as needed
+  });
+
+  it('should return 400 if title is missing', async () => {
+    const res = await request(app)
+      .post('/todos')
+      .send({}) // No title
+      .set('Accept', 'application/json');
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toHaveProperty('error');
+  });
+
+  it('should return 400 if title is empty', async () => {
+    const res = await request(app)
+      .post('/todos')
+      .send({ title: '' })
+      .set('Accept', 'application/json');
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toHaveProperty('error');
+  });
+
+  // Add more tests as needed (e.g., for additional fields, authentication, etc.)
+});

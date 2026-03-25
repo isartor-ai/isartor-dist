@@ -1,0 +1,47 @@
+type Todo = {
+  id: string;
+  title: string;
+  completed: boolean;
+};
+
+class TodoStore {
+  private todos: Map<string, Todo> = new Map();
+
+  // Create a new todo
+  addTodo(title: string): Todo {
+    const id = crypto.randomUUID();
+    const todo: Todo = { id, title, completed: false };
+    this.todos.set(id, todo);
+    return todo;
+  }
+
+  // Get a todo by id
+  getTodo(id: string): Todo | undefined {
+    return this.todos.get(id);
+  }
+
+  // Get all todos
+  getAllTodos(): Todo[] {
+    return Array.from(this.todos.values());
+  }
+
+  // Update a todo
+  updateTodo(id: string, updates: Partial<Omit<Todo, 'id'>>): Todo | undefined {
+    const todo = this.todos.get(id);
+    if (!todo) return undefined;
+    const updated = { ...todo, ...updates };
+    this.todos.set(id, updated);
+    return updated;
+  }
+
+  // Delete a todo
+  deleteTodo(id: string): boolean {
+    return this.todos.delete(id);
+  }
+}
+
+// Example usage:
+const store = new TodoStore();
+const todo1 = store.addTodo("Learn TypeScript");
+store.updateTodo(todo1.id, { completed: true });
+console.log(store.getAllTodos());

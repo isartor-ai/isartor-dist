@@ -1,0 +1,10 @@
+// repositories/ITodoRepository.ts
+import { Todo } from '../models/Todo';
+
+export interface ITodoRepository {
+  create(todo: Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>): Promise<Todo>;
+  findById(id: string): Promise<Todo | null>;
+  findAll(): Promise<Todo[]>;
+  update(id: string, updates: Partial<Omit<Todo, 'id' | 'createdAt' | 'updatedAt'>>): Promise<Todo | null>;
+  delete(id: string): Promise<boolean>;
+}

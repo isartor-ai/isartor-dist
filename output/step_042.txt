@@ -1,0 +1,18 @@
+const mongoose = require('mongoose');
+
+const todoSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: [true, 'Title is required'],
+    trim: true,
+    validate: {
+      validator: function(v) {
+        return v && v.trim().length > 0;
+      },
+      message: 'Title cannot be blank'
+    }
+  },
+  // ... other fields ...
+});
+
+module.exports = mongoose.model('Todo', todoSchema);

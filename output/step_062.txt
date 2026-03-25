@@ -1,0 +1,21 @@
+import express, { Request, Response } from 'express';
+
+const app = express();
+let todos: { id: number; text: string }[] = [
+  { id: 1, text: 'Learn TypeScript' },
+  { id: 2, text: 'Build an API' },
+];
+
+app.delete('/todos/:id', (req: Request, res: Response) => {
+  const id = parseInt(req.params.id, 10);
+  const index = todos.findIndex(todo => todo.id === id);
+
+  if (index === -1) {
+    // Todo not found: send 404 error
+    return res.status(404).json({ error: 'Todo not found' });
+  }
+
+  // Remove the todo
+  todos.splice(index, 1);
+  res.status(204).send(); // No Content
+});

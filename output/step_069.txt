@@ -1,0 +1,75 @@
+/**
+ * Service for managing Todo items.
+ * Provides methods to create, retrieve, update, and delete todos.
+ */
+export class TodoService {
+  private todos: Todo[] = [];
+  private nextId = 1;
+
+  /**
+   * Retrieves all todos.
+   * @returns {Todo[]} An array of all Todo items.
+   */
+  public getAll(): Todo[] {
+    return this.todos;
+  }
+
+  /**
+   * Retrieves a todo by its ID.
+   * @param {number} id - The ID of the todo to retrieve.
+   * @returns {Todo | undefined} The Todo item if found, otherwise undefined.
+   */
+  public getById(id: number): Todo | undefined {
+    return this.todos.find(todo => todo.id === id);
+  }
+
+  /**
+   * Creates a new todo item.
+   * @param {string} title - The title of the todo.
+   * @param {boolean} [completed=false] - The completion status of the todo.
+   * @returns {Todo} The newly created Todo item.
+   */
+  public create(title: string, completed: boolean = false): Todo {
+    const todo: Todo = { id: this.nextId++, title, completed };
+    this.todos.push(todo);
+    return todo;
+  }
+
+  /**
+   * Updates an existing todo item.
+   * @param {number} id - The ID of the todo to update.
+   * @param {Partial<Omit<Todo, 'id'>>} updates - The fields to update.
+   * @returns {Todo | undefined} The updated Todo item if found, otherwise undefined.
+   */
+  public update(id: number, updates: Partial<Omit<Todo, 'id'>>): Todo | undefined {
+    const todo = this.getById(id);
+    if (todo) {
+      Object.assign(todo, updates);
+      return todo;
+    }
+    return undefined;
+  }
+
+  /**
+   * Deletes a todo by its ID.
+   * @param {number} id - The ID of the todo to delete.
+   * @returns {boolean} True if the todo was deleted, false if not found.
+   */
+  public delete(id: number): boolean {
+    const index = this.todos.findIndex(todo => todo.id === id);
+    if (index !== -1) {
+      this.todos.splice(index, 1);
+      return true;
+    }
+    return false;
+  }
+}
+
+/**
+ * Represents a Todo item.
+ */
+export interface Todo {
+  id: number;
+  title: string;
+  completed: boolean;
+}

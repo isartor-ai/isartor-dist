@@ -1,0 +1,13 @@
+import express from 'express';
+import errorHandler from './errorHandler';
+
+const app = express();
+
+// ... your routes here ...
+
+// Place error handler after all routes
+app.use(errorHandler);
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});

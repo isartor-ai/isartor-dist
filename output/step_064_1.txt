@@ -1,0 +1,52 @@
+// todoService.test.js
+const TodoService = require('./todoService');
+
+describe('TodoService.create', () => {
+  let todoRepository;
+  let todoService;
+
+  beforeEach(() => {
+    todoRepository = {
+      save: jest.fn(),
+    };
+    todoService = new TodoService(todoRepository);
+  });
+
+  it('should create a new todo with the given title', async () => {
+    const todoData = { title: 'Test Todo' };
+    const savedTodo = { id: 1, title: 'Test Todo', completed: false };
+    todoRepository.save.mockResolvedValue(savedTodo);
+
+    const result = await todoService.create(todoData);
+
+    expect(todoRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'Test Todo',
+        completed: false,
+      })
+    );
+    expect(result).toEqual(savedTodo);
+  });
+
+  it('should throw an error if title is missing', async () => {
+    await expect(todoService.create({})).rejects.toThrow('Title is required');
+    await expect(todoService.create(null)).rejects.toThrow('Title is required');
+  });
+
+  it('should pass additional fields to the repository', async () => {
+    const todoData = { title: 'Test', description: 'Extra field' };
+    const savedTodo = { id: 2, title: 'Test', description: 'Extra field', completed: false };
+    todoRepository.save.mockResolvedValue(savedTodo);
+
+    const result = await todoService.create(todoData);
+
+    expect(todoRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'Test',
+        description: 'Extra field',
+        completed: false,
+      })
+    );
+    expect(result).toEqual(savedTodo);
+  });
+});
