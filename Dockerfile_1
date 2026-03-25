@@ -1,0 +1,17 @@
+import express, { Request, Response, NextFunction } from 'express'
+import { getTodos } from '../services/todoService'
+import { Todo } from '../types/todo'
+
+const router = express.Router()
+
+router.get(
+  '/',
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const todos: Todo[] = await getTodos()
+      res.json(todos)
+    } catch (err) {
+      next(err)
+    }
+  }
+)

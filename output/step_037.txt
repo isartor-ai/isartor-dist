@@ -1,0 +1,29 @@
+// src/middleware/errorHandler.ts
+
+import { Request, Response, NextFunction } from "express";
+
+// Generic error interface
+interface AppError extends Error {
+  status?: number;
+  details?: unknown;
+}
+
+export function errorHandler(
+  err: AppError,
+  req: Request,
+  res: Response,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  next: NextFunction
+) {
+  const status = err.status && Number.isInteger(err.status) ? err.status : 500;
+
+  res.status(status).json({
+    error: {
+      message: err.message || "Internal server error",
+      ...(process.env.NODE_ENV !== "production" && err.stack
+        ? { stack: err.stack }
+        : {}),
+      ...(err.details ? { details: err.details } : {}),
+    },
+  });
+}

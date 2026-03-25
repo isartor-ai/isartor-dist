@@ -1,0 +1,92 @@
+// __tests__/unit/todoService.create.test.ts
+
+import { TodoService } from '../../src/service/todoService';
+import { TodoRepository } from '../../src/repository/todoRepository';
+import { TodoCreateInput, Todo } from '../../src/types/todoTypes';
+
+// Mock implementation of the repository
+const createFn = jest.fn();
+const repoMock = {
+  create: createFn,
+} as unknown as TodoRepository;
+
+describe('TodoService.create', () => {
+  let service: TodoService;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    service = new TodoService(repoMock);
+  });
+
+  it('should create a todo on valid input (happy path)', async () => {
+    const input: TodoCreateInput = {
+      title: 'Test Task',
+      description: 'Some details',
+    };
+
+    // Simulate repository assigning id and completed default
+    const todoResult: Todo = {
+      id: 'abc-123',
+      title: input.title,
+      description: input.description,
+      completed: false,
+      createdAt: expect.any(String),
+    };
+    createFn.mockResolvedValueOnce(todoResult);
+
+    const result = await service.create(input);
+
+    expect(createFn).toHaveBeenCalledWith({
+      ...input,
+      completed: false,
+      createdAt: expect.any(String),
+    });
+    expect(result).toMatchObject(todoResult);
+  });
+
+  it('should throw if title is empty', async () => {
+    const input: TodoCreateInput = {
+      title: '',
+      description: 'foo',
+    };
+
+    await expect(service.create(input)).rejects.toThrow(/title/i);
+    expect(createFn).not.toHaveBeenCalled();
+  });
+
+  it('should throw if title is missing', async () => {
+    const input = { description: 'No title' } as any;
+
+    await expect(service.create(input)).rejects.toThrow(/title/i);
+    expect(createFn).not.toHaveBeenCalled();
+  });
+
+  it('should throw if title is too long (>100)', async () => {
+    const input: TodoCreateInput = {
+      title: 'a'.repeat(101),
+      description: 'foo',
+    };
+
+    await expect(service.create(input)).rejects.toThrow(/title/i);
+    expect(createFn).not.toHaveBeenCalled();
+  });
+
+  it('should allow empty description', async () => {
+    const input: TodoCreateInput = {
+      title: 'Valid',
+      description: '',
+    };
+    const todoResult: Todo = {
+      id: 'abc-123',
+      title: input.title,
+      description: input.description,
+      completed: false,
+      createdAt: expect.any(String),
+    };
+    createFn.mockResolvedValueOnce(todoResult);
+
+    const result = await service.create(input);
+
+    expect(result).toMatchObject(todoResult);
+  });
+});

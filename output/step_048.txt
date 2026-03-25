@@ -1,0 +1,53 @@
+import request from 'supertest';
+import app from '../../src/app'; // or wherever your express app is exported
+
+describe('POST /todos', () => {
+  it('should create a new todo with valid data', async () => {
+    const payload = { title: 'Buy milk', description: '2 liters' };
+    const res = await request(app)
+      .post('/todos')
+      .send(payload)
+      .expect('Content-Type', /json/)
+      .expect(201);
+
+    expect(res.body).toHaveProperty('id');
+    expect(res.body.title).toBe(payload.title);
+    expect(res.body.description).toBe(payload.description);
+    expect(typeof res.body.id).toBe('string');
+  });
+
+  it('should return 400 for missing title', async () => {
+    const payload = { description: 'no title field' };
+    const res = await request(app)
+      .post('/todos')
+      .send(payload)
+      .expect('Content-Type', /json/)
+      .expect(400);
+
+    expect(res.body).toHaveProperty('error');
+  });
+
+  it('should return 400 for invalid request body', async () => {
+    const payload = { title: 123 }; // title should be string
+    const res = await request(app)
+      .post('/todos')
+      .send(payload)
+      .expect('Content-Type', /json/)
+      .expect(400);
+
+    expect(res.body).toHaveProperty('error');
+  });
+
+  it('should ignore extra fields and create todo', async () => {
+    const payload = { title: 'Extra fields', extra: 'should be ignored' };
+    const res = await request(app)
+      .post('/todos')
+      .send(payload)
+      .expect('Content-Type', /json/)
+      .expect(201);
+
+    expect(res.body).toHaveProperty('id');
+    expect(res.body.title).toBe(payload.title);
+    expect(res.body).not.toHaveProperty('extra');
+  });
+});

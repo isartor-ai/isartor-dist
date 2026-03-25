@@ -1,0 +1,10 @@
+// src/routes/todos.ts
+import express from 'express';
+import { validateCreateTodo } from '../middleware/validateCreateTodo';
+import { createTodoHandler } from '../handlers/todoHandlers';
+
+const router = express.Router();
+
+router.post('/', validateCreateTodo, createTodoHandler);
+
+export default router;

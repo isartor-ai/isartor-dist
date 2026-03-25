@@ -1,0 +1,6 @@
+import { todoRepository } from '../repository/todoRepository';
+
+export const deleteTodos = async (ids: string[]): Promise<number> => {
+  // Optionally validate ids here
+  return todoRepository.deleteMany(ids);
+};

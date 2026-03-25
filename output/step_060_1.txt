@@ -1,0 +1,19 @@
+import { Todo } from '../types/todo';
+
+class TodoRepository {
+  private todos = new Map<string, Todo>();
+
+  // ... other methods
+
+  deleteMany(ids: string[]): number {
+    let deletedCount = 0;
+    for (const id of ids) {
+      if (this.todos.delete(id)) {
+        deletedCount++;
+      }
+    }
+    return deletedCount;
+  }
+}
+
+export const todoRepository = new TodoRepository();

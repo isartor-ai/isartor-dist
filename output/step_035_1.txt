@@ -1,0 +1,11 @@
+// src/routes/todoRoutes.ts
+import express from 'express';
+import { validateTodoBody } from '../middleware/validateTodoBody';
+
+const router = express.Router();
+
+router.post('/todos', validateTodoBody, (req, res) => {
+  // controller logic here
+});
+
+export default router;

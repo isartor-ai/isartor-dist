@@ -1,0 +1,12 @@
+const store = new Map<string, YourTodoType>();
+
+export const todoRepository = {
+  delete(id: string): boolean {
+    if (!store.has(id)) {
+      return false;
+    }
+    store.delete(id);
+    return true;
+  },
+  // ...other methods
+};

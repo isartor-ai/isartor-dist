@@ -1,0 +1,18 @@
+import { Router, Request, Response } from 'express';
+import { deleteTodos } from '../service/todoService';
+import { BulkDeleteRequest } from '../types/todo';
+
+const router = Router();
+
+// ... other routes
+
+router.delete('/', async (req: Request, res: Response) => {
+  const { ids } = req.body as BulkDeleteRequest;
+  if (!Array.isArray(ids) || ids.some(id => typeof id !== 'string')) {
+    return res.status(400).json({ error: 'ids must be an array of strings' });
+  }
+  const deletedCount = await deleteTodos(ids);
+  res.json({ deleted: deletedCount });
+});
+
+export default router;

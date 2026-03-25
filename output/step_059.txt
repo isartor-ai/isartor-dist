@@ -1,0 +1,18 @@
+// types.ts
+export interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
+// exportTodos.ts
+import { Todo } from './types';
+
+/**
+ * Exports a list of Todo items as a JSON array string.
+ * @param todos Array of Todo objects.
+ * @returns JSON array string.
+ */
+export function exportTodosAsJson(todos: Todo[]): string {
+  return JSON.stringify(todos, null, 2); // pretty-printed JSON
+}

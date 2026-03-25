@@ -1,0 +1,57 @@
+// src/services/TodoService.ts
+
+import { v4 as uuidv4 } from 'uuid';
+import { Todo, TodoCreateDTO, TodoUpdateDTO } from '../types/todo';
+
+// In-memory store for demonstration; replace with repository in real app.
+const todoStore: Map<string, Todo> = new Map();
+
+export class TodoService {
+  async create(data: TodoCreateDTO): Promise<Todo> {
+    const todo: Todo = {
+      id: uuidv4(),
+      title: data.title,
+      completed: false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    todoStore.set(todo.id, todo);
+    return todo;
+  }
+
+  async findById(id: string): Promise<Todo | null> {
+    return todoStore.get(id) || null;
+  }
+
+  async findAll(): Promise<Todo[]> {
+    return Array.from(todoStore.values());
+  }
+
+  async update(id: string, data: TodoUpdateDTO): Promise<Todo | null> {
+    const todo = todoStore.get(id);
+    if (!todo) return null;
+    const updated: Todo = {
+      ...todo,
+      ...data,
+      updatedAt: new Date(),
+    };
+    todoStore.set(id, updated);
+    return updated;
+  }
+
+  async toggle(id: string): Promise<Todo | null> {
+    const todo = todoStore.get(id);
+    if (!todo) return null;
+    const toggled: Todo = {
+      ...todo,
+      completed: !todo.completed,
+      updatedAt: new Date(),
+    };
+    todoStore.set(id, toggled);
+    return toggled;
+  }
+
+  async delete(id: string): Promise<boolean> {
+    return todoStore.delete(id);
+  }
+}

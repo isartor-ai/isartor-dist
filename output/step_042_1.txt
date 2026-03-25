@@ -1,0 +1,11 @@
+// src/service/todoService.ts
+
+import { Todo } from '../types/todo';
+import { v4 as uuidv4 } from 'uuid';
+
+export const createTodo = async ({ title }: { title: string }): Promise<Todo> => {
+  if (typeof title !== 'string' || title.trim() === '') {
+    throw new Error('Title is required and cannot be blank.');
+  }
+  // ... create and store the todo
+};

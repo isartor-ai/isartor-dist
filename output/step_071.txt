@@ -1,0 +1,68 @@
+// src/services/TodoService.ts
+
+import { v4 as uuidv4 } from 'uuid';
+import { Todo, TodoInput } from '../types';
+
+/**
+ * Service layer for managing todos.
+ * Handles business logic and delegates persistence to the repository layer.
+ */
+export class TodoService {
+  private todos: Map<string, Todo> = new Map();
+
+  /**
+   * Create a new todo.
+   * @param {TodoInput} data - The todo data (title, completed).
+   * @returns {Todo} The created todo object.
+   */
+  createTodo(data: TodoInput): Todo {
+    const newTodo: Todo = {
+      id: uuidv4(),
+      ...data,
+    };
+    this.todos.set(newTodo.id, newTodo);
+    return newTodo;
+  }
+
+  /**
+   * Retrieve a todo by its ID.
+   * @param {string} id - The ID of the todo to retrieve.
+   * @returns {Todo | undefined} The found todo, or undefined if not found.
+   */
+  getTodoById(id: string): Todo | undefined {
+    return this.todos.get(id);
+  }
+
+  /**
+   * Retrieve all todos.
+   * @returns {Todo[]} An array of all todos.
+   */
+  getAllTodos(): Todo[] {
+    return Array.from(this.todos.values());
+  }
+
+  /**
+   * Update an existing todo by its ID.
+   * @param {string} id - The ID of the todo to update.
+   * @param {Partial<TodoInput>} updates - Fields to update.
+   * @returns {Todo | undefined} The updated todo, or undefined if not found.
+   */
+  updateTodo(id: string, updates: Partial<TodoInput>): Todo | undefined {
+    const todo = this.todos.get(id);
+    if (!todo) {
+      return undefined;
+    }
+    const updatedTodo = { ...todo, ...updates };
+    this.todos.set(id, updatedTodo);
+    return updatedTodo;
+  }
+
+  /**
+   * Delete a todo by its ID.
+   * @param {string} id - The ID of the todo to delete.
+   * @returns {boolean} True if deleted, false if not found.
+   */
+  deleteTodo(id: string): boolean {
+    return this.todos.delete(id);
+  }
+}

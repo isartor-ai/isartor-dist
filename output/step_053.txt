@@ -1,0 +1,8 @@
+// src/services/TodoService.ts
+import { ITodo, CreateTodoInput } from '../types';
+
+export class TodoService {
+  async create(input: CreateTodoInput): Promise<ITodo> {
+    // implementation...
+  }
+}

@@ -1,0 +1,30 @@
+import { todoRepository } from '../repositories/todoRepository';
+import { Todo } from '../types/todo';
+
+export async function getTodosPaginated(page: number, limit: number): Promise<{
+  todos: Todo[];
+  total: number;
+  page: number;
+  limit: number;
+}> {
+  // Flat list of all todos
+  const allTodos = await todoRepository.getAllTodos();
+  const total = allTodos.length;
+
+  const start = (page - 1) * limit;
+  const end = start + limit;
+
+  const todos = allTodos.slice(start, end);
+
+  return {
+    todos,
+    total,
+    page,
+    limit,
+  };
+}
+
+export const todoService = {
+  // ...other methods,
+  getTodosPaginated,
+};

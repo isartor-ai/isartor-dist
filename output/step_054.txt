@@ -1,0 +1,21 @@
+import express, { Request, Response } from "express";
+import { getTodos } from "../service/todoService";
+
+const router = express.Router();
+
+router.get("/", async (req: Request, res: Response) => {
+  const page = Math.max(parseInt(req.query.page as string, 10) || 1, 1);
+  const limit = Math.max(parseInt(req.query.limit as string, 10) || 10, 1);
+
+  const { todos, total } = await getTodos(page, limit);
+
+  res.json({
+    page,
+    limit,
+    total,
+    totalPages: Math.ceil(total / limit),
+    todos,
+  });
+});
+
+export default router;

@@ -1,0 +1,7 @@
+{
+  "data": [...],
+  "page": 2,
+  "limit": 5,
+  "total": 23,
+  "totalPages": 5
+}

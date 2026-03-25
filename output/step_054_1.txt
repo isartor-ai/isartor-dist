@@ -1,0 +1,14 @@
+import { getTodoStore } from "../repository/todoRepository";
+import { Todo } from "../types/todo";
+
+export async function getTodos(
+  page: number,
+  limit: number
+): Promise<{ todos: Todo[]; total: number }> {
+  const store = getTodoStore();
+  const allTodos: Todo[] = Array.from(store.values());
+  const total = allTodos.length;
+  const start = (page - 1) * limit;
+  const todos = allTodos.slice(start, start + limit);
+  return { todos, total };
+}

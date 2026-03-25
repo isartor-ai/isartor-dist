@@ -1,0 +1,60 @@
+// __tests__/integration/todos.patch.integration.test.ts
+import request from 'supertest';
+import { v4 as uuidv4 } from 'uuid';
+import app from '../../src/app'; // assuming you export the Express app from src/app.ts
+
+describe('PATCH /todos/:id', () => {
+  let todoId: string;
+
+  beforeEach(async () => {
+    // Create a new todo for patching
+    const res = await request(app)
+      .post('/todos')
+      .send({ title: 'Test todo', completed: false });
+    todoId = res.body.id;
+  });
+
+  it('should update title and completed fields of the todo', async () => {
+    const patchData = { title: 'Updated title', completed: true };
+    const res = await request(app)
+      .patch(`/todos/${todoId}`)
+      .send(patchData)
+      .expect(200);
+
+    expect(res.body).toMatchObject({
+      id: todoId,
+      title: patchData.title,
+      completed: patchData.completed,
+    });
+  });
+
+  it('should update only the title if only title is provided', async () => {
+    const patchData = { title: 'Title Only' };
+    const res = await request(app)
+      .patch(`/todos/${todoId}`)
+      .send(patchData)
+      .expect(200);
+
+    expect(res.body.title).toBe(patchData.title);
+    expect(typeof res.body.completed).toBe('boolean');
+  });
+
+  it('should update only the completed field if only completed is provided', async () => {
+    const patchData = { completed: true };
+    const res = await request(app)
+      .patch(`/todos/${todoId}`)
+      .send(patchData)
+      .expect(200);
+
+    expect(res.body.completed).toBe(true);
+    expect(typeof res.body.title).toBe('string');
+  });
+
+  it('should return 404 if todo does not exist', async () => {
+    const nonExistentId = uuidv4();
+    await request(app)
+      .patch(`/todos/${nonExistentId}`)
+      .send({ title: 'Anything' })
+      .expect(404);
+  });
+});

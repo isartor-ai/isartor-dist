@@ -1,0 +1,15 @@
+// src/service/todoService.ts
+import { Todo, UpdateTodoDto } from "../types/todo";
+
+const todoStore: Map<string, Todo> = new Map();
+
+export const todoService = {
+  // ... other methods
+  async updatePartial(id: string, updates: UpdateTodoDto): Promise<Todo | null> {
+    const todo = todoStore.get(id);
+    if (!todo) return null;
+    const updated = { ...todo, ...updates };
+    todoStore.set(id, updated);
+    return updated;
+  },
+};

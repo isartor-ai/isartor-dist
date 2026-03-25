@@ -1,0 +1,14 @@
+// src/repositories/todoRepository.ts
+
+import { Todo } from '../types/todoTypes';
+
+const todosMap: Map<string, Todo> = new Map();
+
+async function getAll(): Promise<Todo[]> {
+  return Array.from(todosMap.values());
+}
+
+export const todoRepository = {
+  getAll,
+  // ...other methods
+};

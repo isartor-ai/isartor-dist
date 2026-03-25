@@ -1,0 +1,11 @@
+// src/types/todoRepository.ts
+
+import { Todo } from './todo';
+
+export interface TodoRepository {
+  getAll(): Promise<Todo[]>;
+  getById(id: string): Promise<Todo | null>;
+  create(todo: Todo): Promise<Todo>;
+  update(id: string, updates: Partial<Omit<Todo, 'id'>>): Promise<Todo | null>;
+  delete(id: string): Promise<boolean>;
+}

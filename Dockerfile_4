@@ -1,0 +1,8 @@
+// src/store/todoStore.ts
+const todoStore: Map<string, Todo> = new Map()
+
+export function addTodo(todo: Todo): void {
+  todoStore.set(todo.id, todo)
+  // BAD: Also logging externally, which is impure
+  console.log(`Added todo: ${todo.id}`)
+}

@@ -1,0 +1,4 @@
+  if (typeof title !== 'string' || title.trim().length === 0) {
+    throw new Error("Todo title must be a non-empty string");
+  }
+  

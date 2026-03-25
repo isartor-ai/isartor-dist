@@ -1,0 +1,4 @@
+// src/server.ts or app.ts
+import todosRouter from './routes/todos';
+// ...
+app.use('/todos', todosRouter);

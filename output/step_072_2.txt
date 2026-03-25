@@ -1,0 +1,9 @@
+// src/server.ts
+import express from 'express';
+import todoRouter from './routes/todo';
+
+const app = express();
+app.use(express.json());
+app.use('/todos', todoRouter);
+
+// ... error handling and server listen logic ...

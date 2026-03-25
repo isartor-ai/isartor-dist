@@ -1,0 +1,29 @@
+import request from 'supertest';
+// Adjust path to wherever you export your Express app from:
+import app from '../../src/app';
+
+describe('POST /todos', () => {
+  it('should create a new todo and return it', async () => {
+    const newTodo = { title: 'Learn testing' };
+
+    const res = await request(app)
+      .post('/todos')
+      .send(newTodo)
+      .set('Accept', 'application/json');
+
+    expect(res.status).toBe(201);
+    expect(res.body).toHaveProperty('id');
+    expect(res.body.title).toBe(newTodo.title);
+    expect(res.body).toHaveProperty('completed', false); // if your model includes it
+  });
+
+  it('should return 400 for missing title', async () => {
+    const res = await request(app)
+      .post('/todos')
+      .send({})
+      .set('Accept', 'application/json');
+
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty('error');
+  });
+});

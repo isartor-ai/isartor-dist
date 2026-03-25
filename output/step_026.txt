@@ -1,0 +1,44 @@
+// src/repository/TodoRepository.ts
+
+import { v4 as uuidv4 } from 'uuid';
+import { Todo, NewTodo } from '../types/todo';
+
+export class TodoRepository {
+  private store: Map<string, Todo> = new Map();
+
+  async create(newTodo: NewTodo): Promise<Todo> {
+    const id = uuidv4();
+    const todo: Todo = {
+      id,
+      title: newTodo.title,
+      completed: false,
+      ...(newTodo.description ? { description: newTodo.description } : {}),
+    };
+    this.store.set(id, todo);
+    return todo;
+  }
+
+  async findById(id: string): Promise<Todo | null> {
+    return this.store.get(id) || null;
+  }
+
+  async findAll(): Promise<Todo[]> {
+    return Array.from(this.store.values());
+  }
+
+  async update(id: string, updates: Partial<Omit<Todo, 'id'>>): Promise<Todo | null> {
+    const todo = this.store.get(id);
+    if (!todo) return null;
+    const updated: Todo = { ...todo, ...updates };
+    this.store.set(id, updated);
+    return updated;
+  }
+
+  async delete(id: string): Promise<boolean> {
+    return this.store.delete(id);
+  }
+
+  async clear(): Promise<void> {
+    this.store.clear();
+  }
+}

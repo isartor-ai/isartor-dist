@@ -1,0 +1,60 @@
+// __tests__/unit/TodoService.create.test.ts
+import { TodoService } from '../../src/services/TodoService';
+import { ITodo, CreateTodoInput } from '../../src/types';
+
+// Mock repository or storage layer if TodoService depends on it
+const mockRepository = {
+  create: jest.fn()
+};
+
+describe('TodoService.create', () => {
+  let service: TodoService;
+
+  beforeEach(() => {
+    // If TodoService accepts a repository in the constructor:
+    service = new TodoService(mockRepository as any);
+    mockRepository.create.mockReset();
+  });
+
+  it('creates a todo on the happy path', async () => {
+    const input: CreateTodoInput = { title: 'Test todo', description: 'Detail' };
+    const fakeResult: ITodo = {
+      id: 'uuid-1234',
+      title: input.title,
+      description: input.description,
+      completed: false,
+      createdAt: new Date()
+    };
+    mockRepository.create.mockResolvedValueOnce(fakeResult);
+
+    const result = await service.create(input);
+
+    expect(mockRepository.create).toHaveBeenCalledWith(expect.objectContaining({
+      title: input.title,
+      description: input.description,
+      completed: false
+    }));
+    expect(result).toEqual(fakeResult);
+  });
+
+  it('throws if title is missing', async () => {
+    const input: any = { description: 'No title' };
+    await expect(service.create(input)).rejects.toThrow(/title/i);
+    expect(mockRepository.create).not.toHaveBeenCalled();
+  });
+
+  it('throws if title is blank string', async () => {
+    const input: CreateTodoInput = { title: '', description: 'desc' };
+    await expect(service.create(input)).rejects.toThrow(/title/i);
+    expect(mockRepository.create).not.toHaveBeenCalled();
+  });
+
+  it('throws if title is only whitespace', async () => {
+    const input: CreateTodoInput = { title: '   ', description: 'desc' };
+    await expect(service.create(input)).rejects.toThrow(/title/i);
+    expect(mockRepository.create).not.toHaveBeenCalled();
+  });
+
+  // Add more validation cases as needed
+  // e.g., too-long title, etc.
+});

@@ -1,0 +1,19 @@
+# Create src directories
+mkdir -p src/routes
+mkdir -p src/middleware
+mkdir -p src/models
+
+# Create __tests__ directories
+mkdir -p __tests__/unit
+mkdir -p __tests__/integration
+
+# Create public directory
+mkdir -p public
+
+# Add .gitkeep to each empty directory
+touch src/routes/.gitkeep
+touch src/middleware/.gitkeep
+touch src/models/.gitkeep
+touch __tests__/unit/.gitkeep
+touch __tests__/integration/.gitkeep
+touch public/.gitkeep

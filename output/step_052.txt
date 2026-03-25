@@ -1,0 +1,82 @@
+// src/services/TodoService.ts
+
+import { v4 as uuidv4 } from 'uuid';
+
+// Define Todo type
+export interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// Data required to create/update a Todo
+export interface TodoCreateDto {
+  title: string;
+}
+export interface TodoUpdateDto {
+  title?: string;
+  completed?: boolean;
+}
+
+export class TodoService {
+  // Using an in-memory Map<string, Todo> as a data store
+  private todos: Map<string, Todo> = new Map();
+
+  // Create a new todo
+  create(data: TodoCreateDto): Todo {
+    const now = new Date();
+    const todo: Todo = {
+      id: uuidv4(),
+      title: data.title,
+      completed: false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.todos.set(todo.id, todo);
+    return todo;
+  }
+
+  // Find a todo by its id
+  findById(id: string): Todo | undefined {
+    return this.todos.get(id);
+  }
+
+  // Return all todos as an array
+  findAll(): Todo[] {
+    return Array.from(this.todos.values());
+  }
+
+  // Update title and/or completed fields of a todo
+  update(id: string, data: TodoUpdateDto): Todo | undefined {
+    const todo = this.todos.get(id);
+    if (!todo) return undefined;
+
+    if (typeof data.title === 'string') {
+      todo.title = data.title;
+    }
+    if (typeof data.completed === 'boolean') {
+      todo.completed = data.completed;
+    }
+
+    todo.updatedAt = new Date();
+    this.todos.set(id, todo);
+    return todo;
+  }
+
+  // Toggle the 'completed' state of a todo
+  toggle(id: string): Todo | undefined {
+    const todo = this.todos.get(id);
+    if (!todo) return undefined;
+    todo.completed = !todo.completed;
+    todo.updatedAt = new Date();
+    this.todos.set(id, todo);
+    return todo;
+  }
+
+  // Delete a todo by id
+  delete(id: string): boolean {
+    return this.todos.delete(id);
+  }
+}

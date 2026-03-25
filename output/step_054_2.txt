@@ -1,0 +1,9 @@
+{
+  "page": 2,
+  "limit": 5,
+  "total": 13,
+  "totalPages": 3,
+  "todos": [
+    // ... 5 todo objects ...
+  ]
+}

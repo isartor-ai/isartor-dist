@@ -1,0 +1,15 @@
+// src/services/todoService.ts
+
+import { todoRepository } from '../repositories/todoRepository';
+import { Todo } from '../types/todoTypes';
+
+async function getAllTodos(filter: { done?: boolean } = {}): Promise<Todo[]> {
+  const all = await todoRepository.getAll();
+  if (filter.done === undefined) return all;
+  return all.filter(todo => todo.done === filter.done);
+}
+
+export const todoService = {
+  getAllTodos,
+  // ...other methods
+};

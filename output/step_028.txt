@@ -1,0 +1,27 @@
+import { Todo } from "../types/todo";
+import { v4 as uuidv4 } from "uuid";
+import { TodoRepository } from "../repositories/TodoRepository";
+
+export class TodoService {
+  constructor(private readonly repo: TodoRepository) {}
+
+  async create(title: string, description?: string): Promise<Todo> {
+    // Input validation: reject empty or whitespace-only titles
+    if (typeof title !== 'string' || title.trim().length === 0) {
+      throw new Error("Todo title must be a non-empty string");
+    }
+
+    const todo: Todo = {
+      id: uuidv4(),
+      title: title.trim(),
+      description: description ?? "",
+      completed: false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    await this.repo.save(todo);
+    return todo;
+  }
+
+  // ... other methods ...
+}

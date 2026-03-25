@@ -1,0 +1,5 @@
+// src/types/todo.ts
+
+export type CreateTodoDto = {
+  title: string;
+};

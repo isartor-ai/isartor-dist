@@ -1,0 +1,9 @@
+export function getTodoRepository() {
+  const store = /* your in-memory map or db */;
+  return {
+    async findAll(): Promise<Todo[]> {
+      // return Array.from(store.values());
+    },
+    // ...other methods
+  };
+}

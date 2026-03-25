@@ -1,0 +1,41 @@
+// src/middleware/validateCreateTodo.ts
+
+import { Request, Response, NextFunction } from 'express';
+
+// Define type for create-todo request body
+interface CreateTodoBody {
+  title: unknown;
+  description?: unknown;
+}
+
+// Validation middleware
+export function validateCreateTodo(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const body = req.body as CreateTodoBody;
+
+  if (
+    typeof body !== 'object' ||
+    body === null ||
+    Array.isArray(body)
+  ) {
+    return res.status(400).json({ error: 'Invalid request body' });
+  }
+
+  const { title, description } = body;
+
+  if (typeof title !== 'string' || !title.trim()) {
+    return res.status(400).json({ error: 'Title is required and must be a non-empty string' });
+  }
+
+  if (
+    description !== undefined &&
+    (typeof description !== 'string' || !description.trim())
+  ) {
+    return res.status(400).json({ error: 'Description must be a non-empty string if provided' });
+  }
+
+  next();
+}

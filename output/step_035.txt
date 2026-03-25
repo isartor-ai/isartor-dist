@@ -1,0 +1,44 @@
+// src/middleware/validateTodoBody.ts
+
+import { Request, Response, NextFunction } from 'express';
+
+// Define the expected shape for clarity & reusability
+export interface CreateTodoBody {
+  title: string;
+  description?: string;
+  completed?: boolean;
+}
+
+export function validateTodoBody(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const { title, description, completed } = req.body;
+
+  // Validate title (required, string, non-empty)
+  if (typeof title !== 'string' || !title.trim()) {
+    return res.status(400).json({
+      error: 'Title is required and must be a non-empty string.',
+    });
+  }
+
+  // Validate description (optional, if present: string)
+  if (
+    description !== undefined &&
+    (typeof description !== 'string' || !description.trim())
+  ) {
+    return res.status(400).json({
+      error: 'Description, if provided, must be a non-empty string.',
+    });
+  }
+
+  // Validate completed (optional, if present: boolean)
+  if (completed !== undefined && typeof completed !== 'boolean') {
+    return res.status(400).json({
+      error: 'Completed, if provided, must be a boolean.',
+    });
+  }
+
+  next();
+}

@@ -1,0 +1,74 @@
+/**
+ * TodoService handles all business logic for managing Todo items.
+ * It provides methods to create, retrieve, update, and delete Todos,
+ * delegating data persistence to an injected repository.
+ */
+
+import { TodoRepository } from './repository';
+import { Todo, CreateTodoInput, UpdateTodoInput } from './types';
+import { v4 as uuidv4 } from 'uuid';
+
+export class TodoService {
+  private repository: TodoRepository;
+
+  /**
+   * Constructs a new TodoService.
+   * @param repository The repository instance used for data persistence.
+   */
+  constructor(repository: TodoRepository) {
+    this.repository = repository;
+  }
+
+  /**
+   * Creates a new Todo item and persists it.
+   * @param input The input details for the new Todo.
+   * @returns The created Todo object.
+   */
+  async createTodo(input: CreateTodoInput): Promise<Todo> {
+    const todo: Todo = {
+      id: uuidv4(),
+      title: input.title,
+      completed: false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    await this.repository.save(todo);
+    return todo;
+  }
+
+  /**
+   * Retrieves a Todo item by its unique identifier.
+   * @param id The UUID of the Todo to retrieve.
+   * @returns The Todo object if found, or null otherwise.
+   */
+  async getTodoById(id: string): Promise<Todo | null> {
+    return this.repository.findById(id);
+  }
+
+  /**
+   * Retrieves all Todo items.
+   * @returns An array of all Todo objects.
+   */
+  async getAllTodos(): Promise<Todo[]> {
+    return this.repository.findAll();
+  }
+
+  /**
+   * Updates a Todo item by its unique identifier.
+   * @param id The UUID of the Todo to update.
+   * @param input The fields and values to update.
+   * @returns The updated Todo object if successful, or null if not found.
+   */
+  async updateTodo(id: string, input: UpdateTodoInput): Promise<Todo | null> {
+    return this.repository.update(id, input);
+  }
+
+  /**
+   * Deletes a Todo item by its unique identifier.
+   * @param id The UUID of the Todo to delete.
+   * @returns True if the item was deleted, false if it was not found.
+   */
+  async deleteTodo(id: string): Promise<boolean> {
+    return this.repository.delete(id);
+  }
+}

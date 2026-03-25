@@ -1,0 +1,35 @@
+import { Router, Request, Response, NextFunction } from 'express';
+import { TodoService } from '../services/todoService';
+import { Todo } from '../types/todo';
+
+const router = Router();
+const todoService = new TodoService();
+
+// GET /todos - List all todos
+router.get(
+  '/',
+  async (req: Request, res: Response<Todo[]>, next: NextFunction) => {
+    try {
+      const todos = await todoService.getAllTodos();
+      res.json(todos);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// POST /todos - Create a new todo
+router.post(
+  '/',
+  async (req: Request, res: Response<Todo>, next: NextFunction) => {
+    try {
+      const { title, completed } = req.body;
+      const newTodo = await todoService.createTodo({ title, completed });
+      res.status(201).json(newTodo);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+export default router;

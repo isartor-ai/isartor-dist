@@ -1,0 +1,34 @@
+import { Router, Request, Response } from 'express';
+import { v4 as uuidv4 } from 'uuid';
+import { Todo } from '../types/todo';
+
+// Simple in-memory store
+const todoStore = new Map<string, Todo>();
+
+const router = Router();
+
+// GET /todos - return all todos as JSON
+router.get('/', (req: Request, res: Response) => {
+  const todos: Todo[] = Array.from(todoStore.values());
+  res.json(todos);
+});
+
+// POST /todos - create a new todo, expects JSON body { title: string }
+router.post('/', (req: Request, res: Response) => {
+  const { title } = req.body;
+
+  if (!title || typeof title !== 'string' || !title.trim()) {
+    return res.status(400).json({ error: 'Title is required' });
+  }
+
+  const todo: Todo = {
+    id: uuidv4(),
+    title: title.trim(),
+    completed: false,
+  };
+
+  todoStore.set(todo.id, todo);
+  res.status(201).json(todo);
+});
+
+export default router;

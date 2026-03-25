@@ -1,0 +1,6 @@
+# Assuming build context is repo root and build output is in /dist
+
+COPY package*.json ./
+COPY dist ./dist
+COPY src/types ./dist/types
+# Or, if building in container, copy src, then run build

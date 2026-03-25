@@ -1,0 +1,24 @@
+// src/routes/todos.ts
+
+import express from 'express';
+import { todoService } from '../service/todoService';
+
+const router = express.Router();
+
+router.post('/', async (req, res, next) => {
+  try {
+    const { title } = req.body;
+
+    // Validation: title must be present and not blank after trimming
+    if (typeof title !== 'string' || title.trim() === '') {
+      return res.status(400).json({ error: 'Title is required and cannot be blank.' });
+    }
+
+    const todo = await todoService.createTodo({ title: title.trim() });
+    res.status(201).json(todo);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

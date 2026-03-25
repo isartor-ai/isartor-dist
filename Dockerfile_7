@@ -1,0 +1,17 @@
+import request from 'supertest'
+import server from '../../src/server'
+
+let appServer: ReturnType<typeof server.listen>;
+
+beforeAll((done) => {
+  appServer = server.listen(0, done) // Use ephemeral port
+})
+
+afterAll((done) => {
+  appServer.close(done)
+})
+
+// Now use request(appServer) in tests
+it('GET /todos', async () => {
+  await request(appServer).get('/todos').expect(200)
+})

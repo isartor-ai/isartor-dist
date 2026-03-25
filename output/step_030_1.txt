@@ -1,0 +1,17 @@
+// src/services/todoService.ts
+import { Todo } from '../types';
+
+export class TodoService {
+  private todos = new Map<string, Todo>();
+
+  // ... other methods
+
+  async update(id: string, updates: Partial<Pick<Todo, 'title' | 'completed'>>): Promise<Todo | null> {
+    const todo = this.todos.get(id);
+    if (!todo) return null;
+    if (updates.title !== undefined) todo.title = updates.title;
+    if (updates.completed !== undefined) todo.completed = updates.completed;
+    this.todos.set(id, todo);
+    return todo;
+  }
+}

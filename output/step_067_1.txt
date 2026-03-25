@@ -1,0 +1,10 @@
+// src/services/todoService.ts
+import { getAllTodos } from '../repositories/todoRepository';
+
+export async function getTodos(offset: number, limit: number) {
+  const allTodos = await getAllTodos(); // Returns an array
+  const total = allTodos.length;
+  const todos = allTodos.slice(offset, offset + limit);
+
+  return { todos, total };
+}

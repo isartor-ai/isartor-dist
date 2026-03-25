@@ -1,0 +1,8 @@
+import { todoRepository } from '../repository/todoRepository';
+
+export const todoService = {
+  async deleteTodoById(id: string): Promise<boolean> {
+    // Returns true if deleted, false if not found
+    return todoRepository.delete(id);
+  },
+};

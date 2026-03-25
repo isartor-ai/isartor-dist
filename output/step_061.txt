@@ -1,0 +1,18 @@
+import express from 'express';
+import { getTodoService } from '../service/todoService'; // adjust import as needed
+
+const router = express.Router();
+// ... existing routes
+
+// GET /todos/search?title=foo
+router.get('/search', async (req, res, next) => {
+  try {
+    const titleQuery = (req.query.title as string) ?? '';
+    const todos = await getTodoService().searchByTitle(titleQuery);
+    res.json(todos);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

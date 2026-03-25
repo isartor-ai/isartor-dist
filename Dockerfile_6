@@ -1,0 +1,9 @@
+import request from 'supertest'
+import app from '../../src/server'
+
+describe('Integration', () => {
+  // BAD: Not saving reference to server
+  it('GET /todos', async () => {
+    await request(app).get('/todos').expect(200)
+  })
+})

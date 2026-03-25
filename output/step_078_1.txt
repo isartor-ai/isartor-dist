@@ -1,0 +1,13 @@
+import { TodoRepository } from '../repositories/todoRepository';
+import { Todo } from '../types/todo';
+
+export class TodoService {
+  // Filter parameter is now optional boolean
+  static async getTodos(filterCompleted?: boolean): Promise<Todo[]> {
+    const allTodos = await TodoRepository.getAll();
+    if (typeof filterCompleted === 'boolean') {
+      return allTodos.filter((todo) => todo.completed === filterCompleted);
+    }
+    return allTodos;
+  }
+}

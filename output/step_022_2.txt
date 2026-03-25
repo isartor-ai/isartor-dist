@@ -1,0 +1,34 @@
+// src/server.ts
+import express, { Request, Response } from 'express';
+import http from 'http';
+
+const PORT = process.env.PORT || 3000;
+
+const app = express();
+
+app.get('/healthz', (req: Request, res: Response) => {
+  res.status(200).json({ status: 'ok' });
+});
+
+const server = http.createServer(app);
+
+function shutdown(signal: string) {
+  console.log(`Received ${signal}. Shutting down gracefully...`);
+  server.close(() => {
+    console.log('HTTP server closed.');
+    process.exit(0);
+  });
+
+  // Force exit if after 10s not closed
+  setTimeout(() => {
+    console.error('Forcefully shutting down.');
+    process.exit(1);
+  }, 10000);
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
+
+server.listen(PORT, () => {
+  console.log(`Server listening at http://localhost:${PORT}`);
+});

@@ -1,0 +1,23 @@
+// __tests__/integration/todos.get.empty.test.ts
+
+import request from 'supertest';
+import app from '../../src/app'; // Assumes you export your Express app from src/app.ts
+
+describe('GET /todos - empty list', () => {
+  beforeAll(async () => {
+    // If your repository or storage supports reset/clear between tests, do it here
+    // For example, if you have a TodoRepository instance, clear its in-memory store.
+    // This is pseudo-code; adjust as needed:
+    // await TodoRepository.clearAll();
+  });
+
+  it('should return 200 and an empty array when no todos exist', async () => {
+    const res = await request(app)
+      .get('/todos')
+      .expect('Content-Type', /json/)
+      .expect(200);
+
+    expect(Array.isArray(res.body)).toBe(true);
+    expect(res.body).toHaveLength(0);
+  });
+});

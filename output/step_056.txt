@@ -1,0 +1,22 @@
+import express, { Request, Response, NextFunction } from 'express';
+import { todoService } from '../services/todoService';
+
+const router = express.Router();
+
+router.get('/', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    // Parse and validate `page` and `limit` query params
+    let page = parseInt(req.query.page as string, 10);
+    let limit = parseInt(req.query.limit as string, 10);
+
+    if (isNaN(page) || page < 1) page = 1;
+    if (isNaN(limit) || limit < 1 || limit > 100) limit = 10; // max 100 per page
+
+    const result = await todoService.getTodosPaginated(page, limit);
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

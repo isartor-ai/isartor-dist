@@ -1,0 +1,11 @@
+// src/services/todoService.ts
+import { todoRepository } from "../repositories/todoRepository";
+import { Todo } from "../types/todo";
+
+export const todoService = {
+  async getAllTodos(): Promise<Todo[]> {
+    // Assumes todoRepository.getAll() returns Todo[]
+    return todoRepository.getAll();
+  },
+  // ... other service methods
+};

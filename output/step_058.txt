@@ -1,0 +1,22 @@
+// src/routes/todos.ts
+import { Router, Request, Response } from "express";
+import { todoService } from "../services/todoService";
+import { Todo } from "../types/todo";
+
+const router = Router();
+
+router.get("/", async (req: Request, res: Response) => {
+  // Get optional "sort" query parameter, default to "desc"
+  const sort: "asc" | "desc" = req.query.sort === "asc" ? "asc" : "desc";
+  const todos: Todo[] = await todoService.getAllTodos();
+
+  const sorted = todos.sort((a, b) => 
+    sort === "asc"
+      ? a.createdAt.getTime() - b.createdAt.getTime()
+      : b.createdAt.getTime() - a.createdAt.getTime()
+  );
+
+  res.json(sorted);
+});
+
+export default router;

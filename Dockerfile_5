@@ -1,0 +1,4 @@
+export function addTodo(todo: Todo): void {
+  todoStore.set(todo.id, todo)
+  // No logging or external side effects
+}

@@ -1,0 +1,6 @@
+DELETE /todos
+Content-Type: application/json
+
+{
+  "ids": ["ae12-...", "bb34-..."]
+}

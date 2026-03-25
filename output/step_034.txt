@@ -1,0 +1,32 @@
+// src/routes/todos.ts
+
+import { Router, Request, Response, NextFunction } from 'express';
+import { todoService } from '../services/todoService';
+
+const router = Router();
+
+/**
+ * DELETE /todos/:id
+ * Deletes a todo item by id.
+ * - Returns 204 on successful deletion
+ * - Returns 404 if todo is not found
+ */
+router.delete('/:id', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = req.params.id;
+
+    const deleted = await todoService.deleteTodo(id);
+    if (!deleted) {
+      // Not found
+      res.status(404).json({ error: `Todo with id ${id} not found` });
+      return;
+    }
+
+    // No content
+    res.status(204).send();
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

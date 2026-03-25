@@ -1,0 +1,46 @@
+import { TodoService } from '../../src/service/todoService';
+import { Todo } from '../../src/types';
+import { TodoRepository } from '../../src/repository/todoRepository';
+
+describe('TodoService.toggle', () => {
+  let service: TodoService;
+  let repo: TodoRepository;
+  let sampleTodo: Todo;
+
+  beforeEach(() => {
+    repo = new TodoRepository(); // uses in-memory Map for dev
+    service = new TodoService(repo);
+    sampleTodo = { id: 'abc-123', title: 'Test', completed: false };
+    repo.create = jest.fn().mockImplementation(async (todo) => todo);
+    repo.getById = jest.fn().mockResolvedValue(sampleTodo);
+    repo.update = jest.fn().mockImplementation(async (id, changes) => ({
+      ...sampleTodo,
+      ...changes,
+    }));
+  });
+
+  it('should toggle completed from false to true', async () => {
+    (repo.getById as jest.Mock).mockResolvedValueOnce({ ...sampleTodo, completed: false });
+
+    const result = await service.toggle(sampleTodo.id);
+
+    expect(result.completed).toBe(true);
+    expect(repo.update).toHaveBeenCalledWith(sampleTodo.id, { completed: true });
+  });
+
+  it('should toggle completed from true to false', async () => {
+    (repo.getById as jest.Mock).mockResolvedValueOnce({ ...sampleTodo, completed: true });
+
+    const result = await service.toggle(sampleTodo.id);
+
+    expect(result.completed).toBe(false);
+    expect(repo.update).toHaveBeenCalledWith(sampleTodo.id, { completed: false });
+  });
+
+  it('should throw if item not found', async () => {
+    (repo.getById as jest.Mock).mockResolvedValueOnce(undefined);
+
+    await expect(service.toggle(sampleTodo.id)).rejects.toThrow(/not found/i);
+    expect(repo.update).not.toHaveBeenCalled();
+  });
+});

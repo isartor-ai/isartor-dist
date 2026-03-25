@@ -1,0 +1,59 @@
+import { TodoService } from '../../src/services/todoService';
+import { ITodoRepository } from '../../src/repository/types';
+import { Todo } from '../../src/types/todo';
+
+describe('TodoService.create', () => {
+  let service: TodoService;
+  let mockRepo: jest.Mocked<ITodoRepository>;
+
+  beforeEach(() => {
+    mockRepo = {
+      create: jest.fn(),
+      findById: jest.fn(),
+      findAll: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+    };
+    service = new TodoService(mockRepo);
+  });
+
+  it('should create a todo and return the created entity', async () => {
+    const newTodoInput = { title: 'Write tests', completed: false };
+    const createdTodo: Todo = {
+      id: 'uuid-1234',
+      title: 'Write tests',
+      completed: false,
+    };
+
+    mockRepo.create.mockResolvedValue(createdTodo);
+
+    const result = await service.create(newTodoInput);
+
+    expect(mockRepo.create).toHaveBeenCalledWith(expect.objectContaining(newTodoInput));
+    expect(result).toEqual(createdTodo);
+  });
+
+  it('should set "completed" to false if not provided', async () => {
+    const newTodoInput = { title: 'Implicit completed' };
+    const createdTodo: Todo = {
+      id: 'uuid-5678',
+      title: 'Implicit completed',
+      completed: false,
+    };
+
+    mockRepo.create.mockResolvedValue(createdTodo);
+
+    const result = await service.create(newTodoInput);
+
+    expect(mockRepo.create).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Implicit completed', completed: false })
+    );
+    expect(result.completed).toBe(false);
+  });
+
+  it('should throw if "title" is missing', async () => {
+    // @ts-expect-error title is required
+    await expect(service.create({})).rejects.toThrow('Title is required');
+    expect(mockRepo.create).not.toHaveBeenCalled();
+  });
+});

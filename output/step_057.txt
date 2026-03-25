@@ -1,0 +1,23 @@
+// src/routes/todos.ts
+import { Router, Request, Response, NextFunction } from "express";
+import { todoService } from "../services/todoService"; // adjust import as needed
+
+const router = Router();
+
+// GET /todos?completed=true/false
+router.get("/", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    let filterCompleted: boolean | undefined;
+    if (typeof req.query.completed === "string") {
+      if (req.query.completed.toLowerCase() === "true") filterCompleted = true;
+      else if (req.query.completed.toLowerCase() === "false") filterCompleted = false;
+    }
+
+    const todos = await todoService.getAllTodos(filterCompleted); // << pass filter
+    res.json(todos);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;

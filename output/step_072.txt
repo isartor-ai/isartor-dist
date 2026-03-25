@@ -1,0 +1,8 @@
+src/
+  server.ts
+  routes/
+    todo.ts
+  services/
+    todoService.ts
+  types/
+    todo.ts

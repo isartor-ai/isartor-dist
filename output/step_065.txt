@@ -1,0 +1,6 @@
+// src/services/todoService.ts
+import { Todo } from '../types'
+
+export function toggleTodo(todo: Todo): Todo {
+  return { ...todo, completed: !todo.completed }
+}

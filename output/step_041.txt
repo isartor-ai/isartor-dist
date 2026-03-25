@@ -1,0 +1,77 @@
+// src/services/todoService.ts
+
+import { v4 as uuidv4 } from 'uuid';
+import type { Todo, TodoCreate, TodoUpdate } from '../types/todoTypes';
+
+// In-memory store for todos (in production, replace with database/repository)
+const todos: Map<string, Todo> = new Map();
+
+export class TodoService {
+  /**
+   * Get all todos, optionally filtered by completion.
+   */
+  static async getAll(completed?: boolean): Promise<Todo[]> {
+    let values = Array.from(todos.values());
+    if (typeof completed === 'boolean') {
+      values = values.filter(todo => todo.completed === completed);
+    }
+    return values;
+  }
+
+  /**
+   * Get a single todo by ID.
+   * Throws if not found.
+   */
+  static async getById(id: string): Promise<Todo> {
+    const todo = todos.get(id);
+    if (!todo) throw new Error('Todo not found');
+    return todo;
+  }
+
+  /**
+   * Create a new todo.
+   */
+  static async create(data: TodoCreate): Promise<Todo> {
+    const id = uuidv4();
+    const todo: Todo = {
+      id,
+      title: data.title,
+      completed: false,
+      ...('description' in data ? { description: data.description } : {}),
+    };
+    todos.set(id, todo);
+    return todo;
+  }
+
+  /**
+   * Update an existing todo.
+   * Throws if not found.
+   */
+  static async update(id: string, updates: TodoUpdate): Promise<Todo> {
+    const todo = todos.get(id);
+    if (!todo) throw new Error('Todo not found');
+    // Only update allowed fields
+    const updated: Todo = {
+      ...todo,
+      ...updates,
+    };
+    todos.set(id, updated);
+    return updated;
+  }
+
+  /**
+   * Delete a todo by ID.
+   * Throws if not found.
+   */
+  static async delete(id: string): Promise<void> {
+    if (!todos.has(id)) throw new Error('Todo not found');
+    todos.delete(id);
+  }
+
+  /**
+   * For testability: clear all todos.
+   */
+  static _clearAll() {
+    todos.clear();
+  }
+}

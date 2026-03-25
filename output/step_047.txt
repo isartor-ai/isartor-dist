@@ -1,0 +1,38 @@
+// __tests__/unit/todoService.delete.test.ts
+import { TodoService } from '../../src/service/todoService';
+import { TodoRepository } from '../../src/repository/todoRepository';
+
+describe('TodoService.delete', () => {
+  let service: TodoService;
+  let repo: jest.Mocked<TodoRepository>;
+
+  beforeEach(() => {
+    repo = {
+      delete: jest.fn(),
+      // ...any other methods are mocked here
+    } as any;
+    service = new TodoService(repo);
+  });
+
+  it('should delete an existing todo and return true', async () => {
+    repo.delete.mockResolvedValueOnce(true); // Simulate successful deletion
+
+    const result = await service.delete('some-id');
+    expect(result).toBe(true);
+    expect(repo.delete).toHaveBeenCalledWith('some-id');
+  });
+
+  it('should return false when trying to delete a non-existent todo', async () => {
+    repo.delete.mockResolvedValueOnce(false); // Simulate not found
+
+    const result = await service.delete('not-found-id');
+    expect(result).toBe(false);
+    expect(repo.delete).toHaveBeenCalledWith('not-found-id');
+  });
+
+  // If your service throws an error for a non-existent ID, use this instead:
+  // it('should throw if todo does not exist', async () => {
+  //   repo.delete.mockResolvedValueOnce(false);
+  //   await expect(service.delete('not-found-id')).rejects.toThrow('Todo not found');
+  // });
+});

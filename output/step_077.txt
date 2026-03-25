@@ -1,0 +1,28 @@
+// src/services/TodoService.ts (or whatever your file is)
+
+import { v4 as uuidv4 } from 'uuid';
+import { Todo } from '../types';
+
+// Example function signature:
+// async create(title: string, ...): Promise<Todo>
+
+export class TodoService {
+  // ...other methods...
+
+  public async create(title: string): Promise<Todo> {
+    if (!title || title.trim().length === 0) {
+      throw new Error('Title cannot be empty.');
+    }
+
+    const todo: Todo = {
+      id: uuidv4(),
+      title: title.trim(),
+      completed: false
+    };
+    // Assume this.save is your repo/store method
+    await this.save(todo);
+    return todo;
+  }
+
+  // ... other methods...
+}
